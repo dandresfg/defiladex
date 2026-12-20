@@ -747,6 +747,12 @@
       "factions": [
         "blue",
         "red"
+      ],
+      "composition": [
+        {
+          "role": "medic",
+          "count": 1
+        }
       ]
     },
     {
@@ -759,6 +765,29 @@
       "factions": [
         "blue",
         "red"
+      ],
+      "composition": [
+        {
+          "role": "rifleman",
+          "count": 5
+        },
+        {
+          "role": "rpg",
+          "count": 1
+        },
+        {
+          "role": "medic",
+          "count": 1
+        },
+        {
+          "role": "marksman",
+          "count": 1,
+          "requires": "research"
+        },
+        {
+          "role": "support",
+          "count": 1
+        }
       ]
     },
     {
@@ -771,6 +800,20 @@
       "factions": [
         "blue",
         "red"
+      ],
+      "composition": [
+        {
+          "role": "gunner",
+          "count": 2
+        },
+        {
+          "role": "support",
+          "count": 2
+        },
+        {
+          "role": "rifleman",
+          "count": 1
+        }
       ]
     },
     {
@@ -783,6 +826,16 @@
       "factions": [
         "blue",
         "red"
+      ],
+      "composition": [
+        {
+          "role": "rpg",
+          "count": 2
+        },
+        {
+          "role": "rifleman",
+          "count": 1
+        }
       ]
     },
     {
@@ -795,6 +848,21 @@
       "factions": [
         "blue",
         "red"
+      ],
+      "composition": [
+        {
+          "role": "marksman",
+          "count": 1,
+          "requires": "research"
+        },
+        {
+          "role": "drone-op",
+          "count": 1
+        },
+        {
+          "role": "rifleman",
+          "count": 2
+        }
       ]
     },
     {
@@ -807,6 +875,16 @@
       "factions": [
         "blue",
         "red"
+      ],
+      "composition": [
+        {
+          "role": "engineer",
+          "count": 4
+        },
+        {
+          "role": "rifleman",
+          "count": 2
+        }
       ]
     },
     {
@@ -819,6 +897,16 @@
       "factions": [
         "blue",
         "red"
+      ],
+      "composition": [
+        {
+          "role": "manpads",
+          "count": 1
+        },
+        {
+          "role": "rifleman",
+          "count": 1
+        }
       ]
     },
     {
@@ -831,6 +919,16 @@
       "factions": [
         "blue",
         "red"
+      ],
+      "composition": [
+        {
+          "role": "mortar-team",
+          "count": 2
+        },
+        {
+          "role": "support",
+          "count": 2
+        }
       ]
     },
     {
@@ -843,6 +941,16 @@
       "factions": [
         "blue",
         "red"
+      ],
+      "composition": [
+        {
+          "role": "sniper",
+          "count": 1
+        },
+        {
+          "role": "spotter",
+          "count": 1
+        }
       ]
     },
     {
@@ -855,6 +963,20 @@
       "factions": [
         "blue",
         "red"
+      ],
+      "composition": [
+        {
+          "role": "atgm-team",
+          "count": 1
+        },
+        {
+          "role": "assistant",
+          "count": 1
+        },
+        {
+          "role": "rifleman",
+          "count": 1
+        }
       ]
     },
     {
@@ -867,6 +989,16 @@
       "factions": [
         "blue",
         "red"
+      ],
+      "composition": [
+        {
+          "role": "engineer",
+          "count": 1
+        },
+        {
+          "role": "rifleman",
+          "count": 2
+        }
       ]
     },
     {
@@ -879,6 +1011,28 @@
       "factions": [
         "blue",
         "red"
+      ],
+      "composition": [
+        {
+          "role": "rifleman",
+          "count": 1
+        },
+        {
+          "role": "gunner",
+          "count": 1
+        },
+        {
+          "role": "sniper",
+          "count": 1
+        },
+        {
+          "role": "rpg",
+          "count": 1
+        },
+        {
+          "role": "drone-op",
+          "count": 1
+        }
       ]
     }
   ]
