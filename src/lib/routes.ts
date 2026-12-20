@@ -14,3 +14,7 @@ export function infantryStaticPaths() {
     { params: { faction: 'rebels' }, props: { faction: 'rebels' as const } },
   ];
 }
+
+export function squadPath(id: string, locale: Locale): string {
+  return localizePath(`/infantry/squads/${id}/`, locale);
+}

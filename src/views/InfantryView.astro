@@ -7,7 +7,7 @@ import CardGrid from '@/components/CardGrid.astro';
 import SquadCard from '@/components/SquadCard.astro';
 import UnitCard from '@/components/UnitCard.astro';
 import { getLocale, useTranslations } from '@/i18n';
-import { infantryPath } from '@/lib/routes';
+import { infantryPath, squadPath } from '@/lib/routes';
 import type { Faction } from '@/lib/site';
 
 interface Props {
@@ -31,7 +31,7 @@ const roles = await getCollection('units', (u) => u.data.type === 'infantry' && 
     {squads.length > 0 && (
       <section aria-labelledby="squads" class="mb-14">
         <SectionHeading id="squads" index={1}>{t('infantry.squads')}</SectionHeading>
-        <CardGrid>{squads.map((s) => <SquadCard squad={s} />)}</CardGrid>
+        <CardGrid>{squads.map((s) => <SquadCard squad={s} href={squadPath(s.id, locale)} />)}</CardGrid>
       </section>
     )}
 

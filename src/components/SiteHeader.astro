@@ -9,7 +9,7 @@ const here = unlocalizePath(Astro.url.pathname);
 const langOptions = LOCALES.map((l) => ({ locale: l, label: LOCALE_LABELS[l], href: localizePath(here, l) }));
 ---
 
-<header class="border-b border-border bg-panel-0/90 backdrop-blur-sm">
+<header transition:name="site-header" transition:animate="none" class="border-b border-border bg-panel-0/90 backdrop-blur-sm">
   <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 px-4 py-3 sm:px-6">
     <a href={localizePath('/', locale)} class="group flex items-baseline gap-3 no-underline">
       <span class="font-display text-2xl font-bold uppercase tracking-wide text-foreground group-hover:text-brass-glow">

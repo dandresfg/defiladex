@@ -1,10 +1,16 @@
 ---
+import StatIcon from './StatIcon.astro';
+
 /** Sibling list for detail pages (e.g. other squads). */
 interface Props {
   title: string;
   items: Array<{ label: string; href: string; current?: boolean; meta?: string }>;
+  /** Game icon shown after each item's meta value. */
+  metaIcon?: 'supply' | 'men';
+  /** Screen-reader label for metaIcon. */
+  metaLabel?: string;
 }
-const { title, items } = Astro.props;
+const { title, items, metaIcon, metaLabel } = Astro.props;
 ---
 
 <nav aria-label={title}>
@@ -21,7 +27,12 @@ const { title, items } = Astro.props;
           ]}
         >
           <span>{item.label}</span>
-          {item.meta && <span class="font-mono text-xs tabular-nums">{item.meta}</span>}
+          {item.meta && (
+            <span class="flex items-center gap-1 font-mono text-xs tabular-nums">
+              {item.meta}
+              {metaIcon && <StatIcon kind={metaIcon} label={metaLabel} />}
+            </span>
+          )}
         </a>
       </li>
     ))}

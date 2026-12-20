@@ -18,8 +18,8 @@ interface Props {
   heading: string;
   /** One line under the name, e.g. what the squad is for. */
   role?: string;
-  stats?: Array<{ label: string; value: string | number }>;
-  siblings?: { title: string; items: Array<{ label: string; href: string; current?: boolean; meta?: string }> };
+  stats?: Array<{ label: string; value: string | number; icon?: 'supply' | 'men' }>;
+  siblings?: { title: string; metaIcon?: 'supply' | 'men'; metaLabel?: string; items: Array<{ label: string; href: string; current?: boolean; meta?: string }> };
   toc?: Array<{ id: string; label: string }>;
 }
 const { title, description, breadcrumbs, kicker, heading, role, stats, siblings, toc } = Astro.props;
@@ -30,8 +30,8 @@ const { title, description, breadcrumbs, kicker, heading, role, stats, siblings,
     <Breadcrumbs items={breadcrumbs} />
     <div class="mt-6 grid gap-10 lg:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,1fr)_12rem]">
       {siblings && (
-        <aside class="hidden lg:block">
-          <div class="sticky top-6"><SideNav title={siblings.title} items={siblings.items} /></div>
+        <aside class="hidden lg:block" transition:name="detail-sidenav" transition:animate="none">
+          <div class="sticky top-6"><SideNav title={siblings.title} items={siblings.items} metaIcon={siblings.metaIcon} metaLabel={siblings.metaLabel} /></div>
         </aside>
       )}
       <article class:list={['min-w-0', !siblings && 'lg:col-span-2 xl:col-span-2']}>

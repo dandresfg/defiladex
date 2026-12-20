@@ -32,4 +32,10 @@ export default {
   'infantry.lede': 'Roles de infantería y los escuadrones que los despliegan, por facción.',
   'infantry.squads': 'Escuadrones',
   'infantry.roles': 'Roles',
+  'squad.kicker': 'Escuadrón de infantería',
+  'squad.overview': 'Resumen',
+  'squad.composition': 'Composición',
+  'squad.compositionMissing': 'Los roles que forman este escuadrón todavía no están en los datos de la guía.',
+  'squad.factions': 'Lo usan',
+  'squad.cardAlt': 'Carta de despliegue del juego de',
 } satisfies Record<keyof typeof en, string>;
