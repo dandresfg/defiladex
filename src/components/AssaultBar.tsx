@@ -142,6 +142,9 @@ export default function AssaultBar({ drills, initial, checks, rules, strings }: 
     const drillLink = document.querySelector<HTMLAnchorElement>('nav a[href="#drill"]');
     const name = drills.find((d) => d.id === value)?.name;
     if (drillLink && name) drillLink.textContent = name;
+    // Breadcrumb ends with the open drill, like a squad page ends with the squad.
+    const crumb = document.getElementById('crumb-drill');
+    if (crumb && name) crumb.textContent = name;
     const autoItem = document.querySelector('nav a[href="#auto"]')?.closest('li');
     if (autoItem) autoItem.hidden = value !== AUTO;
   }, [value, drills]);

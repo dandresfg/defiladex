@@ -4,7 +4,7 @@ import type { Locale } from '@/i18n';
  * Assault drills: the ASSAULT row of buttons a squad gets in a match.
  *
  * Source: allthings.how/defilade-assault-drills (unofficial, read Dec 2026).
- * Button order follows that page's table; it hasn't been checked in game.
+ * Order follows that page's table, except AUTO, which comes first. It hasn't been checked in game.
  * Icons are placeholders until we have the real button art.
  */
 
@@ -24,21 +24,21 @@ const NONE = '—';
 
 export const DRILLS: Drill[] = [
   {
-    id: 'default',
-    icon: 'M12 20V5M6 11l6-6 6 6',
-    route: 'M120 168 L120 52',
-    text: {
-      en: { name: 'Default Assault', what: 'A normal attack with no drill. New squads start on this one.', needs: NONE, fallback: NONE },
-      es: { name: 'Asalto por defecto', what: 'Ataque normal, sin ejercicio. Los escuadrones nuevos empiezan con este.', needs: NONE, fallback: NONE },
-    },
-  },
-  {
     id: 'auto',
     icon: '',
     route: 'M120 168 C 200 140, 190 70, 146 40',
     text: {
       en: { name: 'AUTO', what: 'The squad leader picks the drill for the situation, using the checks in section 02.', needs: NONE, fallback: NONE },
       es: { name: 'AUTO', what: 'El líder del escuadrón elige el ejercicio según la situación, con las comprobaciones de la sección 02.', needs: NONE, fallback: NONE },
+    },
+  },
+  {
+    id: 'default',
+    icon: 'M12 20V5M6 11l6-6 6 6',
+    route: 'M120 168 L120 52',
+    text: {
+      en: { name: 'Default Assault', what: 'A normal attack with no drill. New squads start on this one.', needs: NONE, fallback: NONE },
+      es: { name: 'Asalto por defecto', what: 'Ataque normal, sin ejercicio. Los escuadrones nuevos empiezan con este.', needs: NONE, fallback: NONE },
     },
   },
   {

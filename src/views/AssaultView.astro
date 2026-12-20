@@ -21,7 +21,11 @@ const rules = ASSAULT_RULES[locale];
 
 <DetailLayout
   title={t('assault.title')}
-  breadcrumbs={[{ label: t('home.title'), href: localizePath('/', locale) }, { label: t('assault.title') }]}
+  breadcrumbs={[
+    { label: t('home.title'), href: localizePath('/', locale) },
+    { label: t('assault.title') },
+    { label: nameOf(INITIAL), id: 'crumb-drill' },
+  ]}
   kicker={t('assault.kicker')}
   heading={t('assault.title')}
   siblings={{
