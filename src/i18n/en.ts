@@ -27,9 +27,9 @@ export default {
 
   'infantry.title': 'Infantry',
   'infantry.kicker': 'Army builder',
-  'infantry.lede': 'Infantry roles and the squads that deploy them, per faction.',
+  'infantry.lede': 'Infantry squads you can deploy, per faction.',
   'infantry.squads': 'Squads',
-  'infantry.roles': 'Roles',
+  'infantry.noSquads': 'The guide has no infantry squads for this faction yet.',
   'squad.kicker': 'Infantry squad',
   'squad.overview': 'Overview',
   'squad.composition': 'Composition',
