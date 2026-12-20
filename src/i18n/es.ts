@@ -2,7 +2,7 @@ import type en from './en';
 
 export default {
   'site.name': 'Defiladex',
-  'site.tagline': 'Manual de campo',
+  'site.tagline': '',
   'site.description': 'Guía hecha por fans de Defilade: escuadrones, unidades y vehículos con los números del juego.',
   'nav.label': 'Principal',
   'nav.infantry': 'Infantería',
@@ -41,9 +41,9 @@ export default {
   'home.index': 'Explora la guía',
   'home.ready': 'Listo',
   'home.soon': 'Pronto',
-  'home.infantry.name': 'Escuadrones de infantería',
+  'home.infantry.name': 'Infantería',
   'home.infantry.desc': 'Coste y tamaño de cada escuadrón, por facción.',
-  'home.assault.name': 'Tipos de asalto',
+  'home.assault.name': 'Asaltos',
   'home.assault.desc': 'Los 12 botones de asalto y cómo elige AUTO.',
   'home.vehicles.name': 'Vehículos',
   'home.vehicles.desc': 'Tierra y aire, por facción.',

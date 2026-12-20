@@ -1,6 +1,6 @@
 export default {
   'site.name': 'Defiladex',
-  'site.tagline': 'Field manual',
+  'site.tagline': '',
   'site.description': 'A fan-made field guide to Defilade: squads, units and vehicles with the in-game numbers.',
   'nav.label': 'Main',
   'nav.infantry': 'Infantry',
@@ -41,7 +41,7 @@ export default {
   'home.soon': 'Soon',
   'home.infantry.name': 'Infantry squads',
   'home.infantry.desc': 'Every squad’s cost and size, by faction.',
-  'home.assault.name': 'Assault drills',
+  'home.assault.name': 'Assaults',
   'home.assault.desc': 'The 12 assault buttons and how AUTO picks one.',
   'home.vehicles.name': 'Vehicles',
   'home.vehicles.desc': 'Ground and air, by faction.',
