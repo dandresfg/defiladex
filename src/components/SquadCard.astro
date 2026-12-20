@@ -1,28 +1,26 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import { getLocale, useTranslations } from '@/i18n';
 
 interface Props {
   squad: CollectionEntry<'squads'>;
 }
 const { squad } = Astro.props;
 const { name, supply_cost, men, card } = squad.data;
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
 ---
 
-<article class="squad">
-  <Image src={card} alt={name} width={card.width} height={card.height} />
-  <h3>{name}</h3>
-  <dl>
-    <div><dt>Supply</dt><dd>{supply_cost.toLocaleString('en-US')}</dd></div>
-    {men !== null && <div><dt>Men</dt><dd>{men}</dd></div>}
-  </dl>
+<article class="panel flex flex-col overflow-hidden transition-colors hover:border-brass">
+  <div class="flex justify-center bg-panel-0/60 p-2">
+    <Image src={card} alt="" width={card.width} height={card.height} class="native" />
+  </div>
+  <div class="border-t border-border px-2 py-1.5">
+    <h3 class="text-sm">{name}</h3>
+    <dl class="mt-1 flex gap-4">
+      <div><dt class="label text-[0.62rem]">{t('stat.supply')}</dt><dd class="font-mono text-sm tabular-nums text-brass-glow">{supply_cost.toLocaleString(locale)}</dd></div>
+      {men !== null && <div><dt class="label text-[0.62rem]">{t('stat.men')}</dt><dd class="font-mono text-sm tabular-nums">{men}</dd></div>}
+    </dl>
+  </div>
 </article>
-
-<style>
-  .squad { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem; }
-  img { display: block; width: 100%; height: auto; image-rendering: auto; }
-  h3 { font-size: 0.9rem; margin: 0.5rem 0 0.25rem; letter-spacing: 0.08em; text-transform: uppercase; }
-  dl { display: flex; gap: 1rem; margin: 0; font-size: 0.85rem; }
-  dt { color: var(--muted); font-size: 0.7rem; text-transform: uppercase; }
-  dd { margin: 0; font-variant-numeric: tabular-nums; }
-</style>

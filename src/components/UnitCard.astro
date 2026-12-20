@@ -9,13 +9,9 @@ const { unit } = Astro.props;
 const { name, art } = unit.data;
 ---
 
-<figure class="unit">
-  <Image src={art} alt={name} width={art.width} height={art.height} />
-  <figcaption>{name}</figcaption>
+<figure class="panel m-0 flex flex-col items-center overflow-hidden transition-colors hover:border-brass">
+  <div class="flex w-full justify-center bg-panel-0/60 p-2">
+    <Image src={art} alt="" width={art.width} height={art.height} class="native" />
+  </div>
+  <figcaption class="w-full border-t border-border px-2 py-1.5 font-display text-sm font-semibold uppercase tracking-wide">{name}</figcaption>
 </figure>
-
-<style>
-  .unit { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-  img { display: block; width: 100%; height: auto; }
-  figcaption { padding: 0.4rem 0.5rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
-</style>

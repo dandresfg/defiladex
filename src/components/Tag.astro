@@ -1,0 +1,20 @@
+---
+import type { Faction } from '@/lib/site';
+
+interface Props {
+  tone?: Faction | 'brass' | 'muted' | 'warn';
+}
+const { tone = 'muted' } = Astro.props;
+const tones = {
+  blue: 'border-blue/60 text-blue',
+  red: 'border-red/60 text-red',
+  rebels: 'border-rebels/60 text-rebels',
+  brass: 'border-brass/60 text-brass',
+  muted: 'border-border text-muted-foreground',
+  warn: 'border-warn/60 text-warn',
+} as const;
+---
+
+<span class:list={['inline-flex items-center rounded-sm border px-1.5 py-0.5 font-mono text-[0.68rem] uppercase tracking-[0.12em]', tones[tone]]}>
+  <slot />
+</span>

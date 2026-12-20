@@ -1,0 +1,29 @@
+---
+/** Sibling list for detail pages (e.g. other squads). */
+interface Props {
+  title: string;
+  items: Array<{ label: string; href: string; current?: boolean; meta?: string }>;
+}
+const { title, items } = Astro.props;
+---
+
+<nav aria-label={title}>
+  <p class="label mb-3 px-3">{title}</p>
+  <ul class="space-y-px">
+    {items.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          aria-current={item.current ? 'page' : undefined}
+          class:list={[
+            'flex items-baseline justify-between gap-2 rounded-sm border-l-2 px-3 py-1.5 text-sm no-underline',
+            item.current ? 'border-brass bg-panel-2 text-brass-glow' : 'border-transparent text-muted-foreground hover:bg-panel-1',
+          ]}
+        >
+          <span>{item.label}</span>
+          {item.meta && <span class="font-mono text-xs tabular-nums">{item.meta}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

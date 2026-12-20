@@ -1,0 +1,35 @@
+import type en from './en';
+
+export default {
+  'site.name': 'Defiladex',
+  'site.tagline': 'Manual de campo',
+  'site.description': 'Guía hecha por fans de Defilade: escuadrones, unidades y vehículos con los números del juego.',
+  'nav.label': 'Principal',
+  'nav.infantry': 'Infantería',
+  'lang.label': 'Idioma',
+  'footer.credit': 'Guía hecha por fans. Defilade y todo el arte del juego © RBGames. Sin afiliación con RBGames.',
+  'breadcrumb.label': 'Ruta de navegación',
+  'toc.title': 'En esta página',
+  'faction.label': 'Facción',
+  'faction.blue': 'Azul',
+  'faction.red': 'Rojo',
+  'faction.rebels': 'Rebeldes',
+  'stat.supply': 'Suministros',
+  'stat.men': 'Hombres',
+  'callout.note': 'Nota',
+  'callout.warning': 'Atención',
+
+  'home.title': 'Inicio',
+  'home.kicker': 'Informe de campo',
+  'home.heading': 'Lo que el tutorial no te explica',
+  'home.lede': 'Escuadrones, soldados y vehículos de Defilade, con los números del juego.',
+  'home.cta': 'Ver infantería',
+  'home.sections': 'Secciones',
+  'home.infantry.desc': 'Cada rol de infantería y escuadrón, por facción.',
+
+  'infantry.title': 'Infantería',
+  'infantry.kicker': 'Constructor de ejército',
+  'infantry.lede': 'Roles de infantería y los escuadrones que los despliegan, por facción.',
+  'infantry.squads': 'Escuadrones',
+  'infantry.roles': 'Roles',
+} satisfies Record<keyof typeof en, string>;
