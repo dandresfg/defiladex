@@ -2,7 +2,8 @@
 import { getLocale, useTranslations } from '@/i18n';
 
 interface Props {
-  items: Array<{ label: string; href?: string }>;
+  /** `id` lets a page script update an item's text (e.g. the picked assault drill). */
+  items: Array<{ label: string; href?: string; id?: string }>;
 }
 const { items } = Astro.props;
 const t = useTranslations(getLocale(Astro.currentLocale));
@@ -16,7 +17,7 @@ const t = useTranslations(getLocale(Astro.currentLocale));
         {item.href && i < items.length - 1 ? (
           <a href={item.href} class="text-muted-foreground no-underline">{item.label}</a>
         ) : (
-          <span aria-current={i === items.length - 1 ? 'page' : undefined} class="text-foreground">{item.label}</span>
+          <span id={item.id} aria-current={i === items.length - 1 ? 'page' : undefined} class="text-foreground">{item.label}</span>
         )}
       </li>
     ))}
