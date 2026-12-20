@@ -4,8 +4,8 @@ import EntryLayout from '@/layouts/EntryLayout.astro';
 import FactionTabs from '@/components/FactionTabs.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import CardGrid from '@/components/CardGrid.astro';
+import Callout from '@/components/Callout.astro';
 import SquadCard from '@/components/SquadCard.astro';
-import UnitCard from '@/components/UnitCard.astro';
 import { getLocale, useTranslations } from '@/i18n';
 import { infantryPath, squadPath } from '@/lib/routes';
 import type { Faction } from '@/lib/site';
@@ -21,23 +21,19 @@ const squads = await getCollection(
   'squads',
   (s) => s.data.category === 'infantry' && s.data.factions.includes(faction),
 );
-const roles = await getCollection('units', (u) => u.data.type === 'infantry' && u.data.faction === faction);
 ---
 
 <EntryLayout title={t('infantry.title')} kicker={t('infantry.kicker')} heading={t('infantry.title')} lede={t('infantry.lede')}>
   <div>
     <FactionTabs current={faction} hrefFor={(f) => infantryPath(f, locale)} />
 
-    {squads.length > 0 && (
-      <section aria-labelledby="squads" class="mb-14">
-        <SectionHeading id="squads" index={1}>{t('infantry.squads')}</SectionHeading>
+    <section aria-labelledby="squads">
+      <SectionHeading id="squads" index={1}>{t('infantry.squads')}</SectionHeading>
+      {squads.length > 0 ? (
         <CardGrid>{squads.map((s) => <SquadCard squad={s} href={squadPath(s.id, locale)} />)}</CardGrid>
-      </section>
-    )}
-
-    <section aria-labelledby="roles">
-      <SectionHeading id="roles" index={squads.length > 0 ? 2 : 1}>{t('infantry.roles')}</SectionHeading>
-      <CardGrid>{roles.map((u) => <UnitCard unit={u} />)}</CardGrid>
+      ) : (
+        <Callout>{t('infantry.noSquads')}</Callout>
+      )}
     </section>
   </div>
 </EntryLayout>

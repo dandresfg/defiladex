@@ -29,9 +29,9 @@ export default {
 
   'infantry.title': 'Infantería',
   'infantry.kicker': 'Constructor de ejército',
-  'infantry.lede': 'Roles de infantería y los escuadrones que los despliegan, por facción.',
+  'infantry.lede': 'Escuadrones de infantería que puedes desplegar, por facción.',
   'infantry.squads': 'Escuadrones',
-  'infantry.roles': 'Roles',
+  'infantry.noSquads': 'La guía todavía no tiene escuadrones de infantería de esta facción.',
   'squad.kicker': 'Escuadrón de infantería',
   'squad.overview': 'Resumen',
   'squad.composition': 'Composición',
