@@ -1,0 +1,18 @@
+---
+import { getLocale, useTranslations } from '@/i18n';
+
+interface Props {
+  items: Array<{ id: string; label: string }>;
+}
+const { items } = Astro.props;
+const t = useTranslations(getLocale(Astro.currentLocale));
+---
+
+<nav aria-labelledby="toc-title" class="text-sm">
+  <p id="toc-title" class="label mb-3">{t('toc.title')}</p>
+  <ol class="space-y-2 border-l border-border">
+    {items.map((item) => (
+      <li><a href={`#${item.id}`} class="-ml-px block border-l border-transparent pl-3 text-muted-foreground no-underline hover:border-brass">{item.label}</a></li>
+    ))}
+  </ol>
+</nav>

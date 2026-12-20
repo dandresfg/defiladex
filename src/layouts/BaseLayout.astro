@@ -1,0 +1,36 @@
+---
+import '@/styles/global.css';
+import SiteHeader from '@/components/SiteHeader.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+import { LOCALES, getLocale, localizePath, unlocalizePath, useTranslations } from '@/i18n';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const { title, description = t('site.description') } = Astro.props;
+const here = unlocalizePath(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang={locale} class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#18140c" />
+    <title>{title} · {t('site.name')}</title>
+    <meta name="description" content={description} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={l} href={localizePath(here, l)} />)}
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-panel-2 focus:px-3 focus:py-2">
+      {locale === 'es' ? 'Ir al contenido' : 'Skip to content'}
+    </a>
+    <SiteHeader />
+    <main id="main" class="flex-1"><slot /></main>
+    <SiteFooter />
+  </body>
+</html>

@@ -1,0 +1,11 @@
+---
+/** In-game style panel: dark fill, brass hairline, faint bevel. */
+interface Props {
+  as?: 'div' | 'section' | 'article' | 'aside' | 'figure';
+  class?: string;
+  [key: string]: unknown;
+}
+const { as: Tag = 'div', class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={['panel', className]} {...rest}><slot /></Tag>

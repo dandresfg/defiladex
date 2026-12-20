@@ -1,0 +1,31 @@
+---
+import EntryLayout from '@/layouts/EntryLayout.astro';
+import ButtonLink from '@/components/ButtonLink';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Panel from '@/components/Panel.astro';
+import { getLocale, localizePath, useTranslations } from '@/i18n';
+import { NAV } from '@/lib/site';
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const descriptions = { 'nav.infantry': t('home.infantry.desc') } as Record<string, string>;
+---
+
+<EntryLayout title={t('home.title')} kicker={t('home.kicker')} heading={t('home.heading')} lede={t('home.lede')}>
+  <ButtonLink slot="actions" href={localizePath('/infantry/', locale)}>{t('home.cta')}</ButtonLink>
+
+  <section aria-labelledby="sections">
+    <SectionHeading id="sections" index={1}>{t('home.sections')}</SectionHeading>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {NAV.map((item, i) => (
+        <Panel as="article" class="relative p-5 transition-colors hover:border-brass focus-within:border-brass">
+          <p class="font-mono text-xs text-brass">{String(i + 1).padStart(2, '0')}</p>
+          <h3 class="mt-2 text-2xl">
+            <a href={localizePath(item.href, locale)} class="no-underline after:absolute after:inset-0">{t(item.key)}</a>
+          </h3>
+          {descriptions[item.key] && <p class="mt-2 text-sm text-muted-foreground">{descriptions[item.key]}</p>}
+        </Panel>
+      ))}
+    </div>
+  </section>
+</EntryLayout>

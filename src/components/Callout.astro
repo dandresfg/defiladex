@@ -1,0 +1,22 @@
+---
+import { getLocale, useTranslations } from '@/i18n';
+
+/** Note or warning box. Orange is reserved for warnings. */
+interface Props {
+  tone?: 'note' | 'warning';
+  title?: string;
+}
+const { tone = 'note', title } = Astro.props;
+const t = useTranslations(getLocale(Astro.currentLocale));
+const heading = title ?? t(tone === 'warning' ? 'callout.warning' : 'callout.note');
+---
+
+<aside
+  class:list={[
+    'panel my-4 px-4 py-3',
+    tone === 'warning' ? 'border-warn/70 bg-warn/5' : 'border-border-strong',
+  ]}
+>
+  <p class:list={['label mb-1', tone === 'warning' ? 'text-warn' : 'text-brass']}>{heading}</p>
+  <div class="text-sm leading-relaxed"><slot /></div>
+</aside>

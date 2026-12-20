@@ -1,0 +1,24 @@
+---
+import { getLocale, useTranslations } from '@/i18n';
+
+interface Props {
+  items: Array<{ label: string; href?: string }>;
+}
+const { items } = Astro.props;
+const t = useTranslations(getLocale(Astro.currentLocale));
+---
+
+<nav aria-label={t('breadcrumb.label')} class="font-mono text-xs uppercase tracking-[0.14em]">
+  <ol class="flex flex-wrap items-center gap-2 text-muted-foreground">
+    {items.map((item, i) => (
+      <li class="flex items-center gap-2">
+        {i > 0 && <span aria-hidden="true" class="text-border-strong">/</span>}
+        {item.href && i < items.length - 1 ? (
+          <a href={item.href} class="text-muted-foreground no-underline">{item.label}</a>
+        ) : (
+          <span aria-current={i === items.length - 1 ? 'page' : undefined} class="text-foreground">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

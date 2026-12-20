@@ -1,0 +1,163 @@
+/*
+ * Defilade theme. Dark only.
+ * Palette sampled from in-game UI: dark brown panels, olive-brass borders,
+ * brass accent. Faction colours stay as they were. Orange is for warnings only.
+ */
+@import 'tailwindcss';
+@import '@fontsource/saira-condensed/500.css';
+@import '@fontsource/saira-condensed/600.css';
+@import '@fontsource/saira-condensed/700.css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+:root {
+  color-scheme: dark;
+
+  /* Raw palette */
+  --dfl-panel-0: #18140c; /* page */
+  --dfl-panel-1: #252119; /* surface */
+  --dfl-panel-2: #2f2a20; /* raised / hover */
+  --dfl-border: #655940;
+  --dfl-border-strong: #766a4a;
+  --dfl-brass: #c3a671;
+  --dfl-brass-glow: #f5d9a4;
+  --dfl-text: #d4d2cb;
+  --dfl-text-muted: #bfbdb9;
+  --dfl-blue: #4a8fe0;
+  --dfl-red: #e0603a;
+  --dfl-rebels: #3fbf6a;
+  --dfl-warn: #ff7a3d;
+
+  /* shadcn/ui semantic tokens, mapped onto the palette */
+  --radius: 0.25rem;
+  --background: var(--dfl-panel-0);
+  --foreground: var(--dfl-text);
+  --card: var(--dfl-panel-1);
+  --card-foreground: var(--dfl-text);
+  --popover: var(--dfl-panel-2);
+  --popover-foreground: var(--dfl-text);
+  --primary: var(--dfl-brass);
+  --primary-foreground: var(--dfl-panel-0);
+  --secondary: var(--dfl-panel-2);
+  --secondary-foreground: var(--dfl-text);
+  --muted: var(--dfl-panel-1);
+  --muted-foreground: var(--dfl-text-muted);
+  --accent: var(--dfl-panel-2);
+  --accent-foreground: var(--dfl-brass-glow);
+  --destructive: var(--dfl-warn);
+  --border: var(--dfl-border);
+  --input: var(--dfl-border);
+  --ring: var(--dfl-brass);
+}
+
+@theme inline {
+  --font-display: 'Saira Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-panel-0: var(--dfl-panel-0);
+  --color-panel-1: var(--dfl-panel-1);
+  --color-panel-2: var(--dfl-panel-2);
+  --color-border-strong: var(--dfl-border-strong);
+  --color-brass: var(--dfl-brass);
+  --color-brass-glow: var(--dfl-brass-glow);
+  --color-blue: var(--dfl-blue);
+  --color-red: var(--dfl-red);
+  --color-rebels: var(--dfl-rebels);
+  --color-warn: var(--dfl-warn);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply bg-background text-foreground font-sans antialiased;
+    line-height: 1.55;
+  }
+  body {
+    @apply min-h-dvh;
+    /* Faint map grid, as in the design canvas */
+    background-image:
+      linear-gradient(rgb(212 210 203 / 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(212 210 203 / 0.03) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold uppercase;
+    line-height: 1.02;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+  a {
+    @apply text-foreground underline-offset-4 transition-colors;
+  }
+  a:hover {
+    @apply text-brass-glow;
+  }
+  :focus-visible {
+    outline: 2px solid var(--dfl-brass);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: rgb(195 166 113 / 0.35);
+  }
+  /* Unit art is ~120px. Never scale it up. */
+  img.native {
+    max-width: 100%;
+    width: auto;
+    height: auto;
+  }
+}
+
+@layer components {
+  /* In-game panel: dark fill, olive-brass hairline, faint inner bevel. */
+  .panel {
+    @apply bg-card border border-border rounded-md;
+    box-shadow:
+      inset 0 1px 0 rgb(245 217 164 / 0.06),
+      inset 0 -1px 0 rgb(0 0 0 / 0.35);
+  }
+  .label {
+    @apply font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground;
+  }
+  .kicker {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-brass;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

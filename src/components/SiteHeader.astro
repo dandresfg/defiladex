@@ -1,0 +1,46 @@
+---
+import LangSwitch from './LangSwitch';
+import { LOCALES, LOCALE_LABELS, getLocale, localizePath, unlocalizePath, useTranslations } from '@/i18n';
+import { NAV } from '@/lib/site';
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const here = unlocalizePath(Astro.url.pathname);
+const langOptions = LOCALES.map((l) => ({ locale: l, label: LOCALE_LABELS[l], href: localizePath(here, l) }));
+---
+
+<header class="border-b border-border bg-panel-0/90 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 px-4 py-3 sm:px-6">
+    <a href={localizePath('/', locale)} class="group flex items-baseline gap-3 no-underline">
+      <span class="font-display text-2xl font-bold uppercase tracking-wide text-foreground group-hover:text-brass-glow">
+        {t('site.name')}
+      </span>
+      <span class="label hidden sm:inline">{t('site.tagline')}</span>
+    </a>
+    <nav aria-label={t('nav.label')} class="order-last w-full sm:order-none sm:w-auto">
+      <ul class="flex flex-wrap gap-x-6 gap-y-1">
+        {NAV.map((item) => {
+          const href = localizePath(item.href, locale);
+          const active = here.startsWith(item.href);
+          return (
+            <li>
+              <a
+                href={href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'font-mono text-xs uppercase tracking-[0.14em] no-underline border-b-2 border-transparent pb-1',
+                  active ? 'text-brass border-brass' : 'text-muted-foreground',
+                ]}
+              >
+                {t(item.key)}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+    <div class="ml-auto">
+      <LangSwitch client:load current={locale} label={t('lang.label')} options={langOptions} />
+    </div>
+  </div>
+</header>

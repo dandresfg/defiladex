@@ -1,0 +1,14 @@
+---
+/** Numbered section heading, e.g. "01  Units". */
+interface Props {
+  id?: string;
+  index?: number;
+  as?: 'h2' | 'h3';
+}
+const { id, index, as: Tag = 'h2' } = Astro.props;
+---
+
+<div class="mb-5 flex items-baseline gap-3 border-b border-border pb-2">
+  {index !== undefined && <span class="font-mono text-sm text-brass" aria-hidden="true">{String(index).padStart(2, '0')}</span>}
+  <Tag id={id} class="scroll-mt-24 text-2xl sm:text-3xl"><slot /></Tag>
+</div>
