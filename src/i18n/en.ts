@@ -79,4 +79,7 @@ export default {
   'assault.autoNote': 'Pincer can be picked by hand with 6 men, but AUTO only picks it with 10 or more.',
   'assault.rulesTitle': 'General rules',
   'assault.drills': 'Assault drills',
+  'assault.orderTag': 'Order unconfirmed',
+  'assault.statDrills': 'Drills',
+  'assault.statChecks': 'AUTO checks',
 } as const;

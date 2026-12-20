@@ -93,15 +93,25 @@ export default function AssaultBar({ drills, initial, strings }: Props) {
     };
   }, [drills]);
 
+  // Keep the page's drill list (left column) pointing at the open drill.
+  React.useEffect(() => {
+    const anchor = drills.find((d) => d.id === value)?.anchor;
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="#drill-"]').forEach((a) => {
+      if (a.closest('[role="tablist"]')) return;
+      if (a.getAttribute('href') === `#${anchor}` && a.closest('nav')) a.setAttribute('aria-current', 'true');
+      else if (a.closest('nav')) a.removeAttribute('aria-current');
+    });
+  }, [value, drills]);
+
   const total = String(drills.length).padStart(2, '0');
 
   return (
     <TabsPrimitive.Root ref={rootRef} value={value} onValueChange={setValue} className="flex scroll-mt-24 flex-col gap-4">
-      <div className="panel flex flex-wrap items-center gap-x-4 gap-y-2.5 px-4 py-3.5">
-        <span className="font-display text-lg font-bold tracking-[0.08em] text-muted-foreground" aria-hidden="true">
+      <div className="panel flex flex-col gap-2 px-3 py-3">
+        <span className="label" aria-hidden="true">
           {strings.bar}
         </span>
-        <TabsPrimitive.List aria-label={strings.label} className="flex flex-1 flex-wrap gap-2">
+        <TabsPrimitive.List aria-label={strings.label} className="flex flex-wrap gap-1.5">
           {drills.map((d) => (
             <TabsPrimitive.Trigger
               key={d.id}
@@ -110,7 +120,7 @@ export default function AssaultBar({ drills, initial, strings }: Props) {
               aria-label={d.name}
               title={d.name}
               className={cn(
-                'flex h-12 w-14 cursor-pointer items-center justify-center rounded-md border border-border bg-panel-2/60 text-muted-foreground transition-colors',
+                'flex h-11 w-12 cursor-pointer items-center justify-center rounded-md border border-border bg-panel-2/60 text-muted-foreground transition-colors',
                 'hover:border-brass hover:text-foreground',
                 'data-[state=active]:border-brass data-[state=active]:bg-brass/20 data-[state=active]:text-brass-glow',
               )}
@@ -123,37 +133,37 @@ export default function AssaultBar({ drills, initial, strings }: Props) {
 
       {drills.map((d, i) => (
         <TabsPrimitive.Content key={d.id} value={d.id} forceMount className="outline-none data-[state=inactive]:hidden">
-          <div className="flex flex-wrap gap-4">
-            <article className="panel flex min-w-0 flex-[999_1_32rem] flex-col gap-4 border-border-strong p-6">
-              <div className="flex items-center gap-4">
-                <span className="flex h-14 w-16 flex-none items-center justify-center rounded-md border border-brass bg-panel-2 text-brass-glow">
-                  <DrillIcon drill={d} className="size-8" />
+          <article className="panel flex flex-col gap-4 border-border-strong p-5 sm:p-6">
+            <div className="flex items-center gap-4">
+              <span className="flex h-14 w-16 flex-none items-center justify-center rounded-md border border-brass bg-panel-2 text-brass-glow">
+                <DrillIcon drill={d} className="size-8" />
+              </span>
+              <div className="flex flex-col gap-1">
+                <span className="label">
+                  {String(i + 1).padStart(2, '0')} {strings.of} {total}
                 </span>
-                <div className="flex flex-col gap-1">
-                  <span className="label">
-                    {String(i + 1).padStart(2, '0')} {strings.of} {total}
-                  </span>
-                  <h3 className="text-3xl font-bold text-foreground sm:text-4xl">{d.name}</h3>
-                </div>
+                <h3 className="text-3xl font-bold text-foreground sm:text-4xl">{d.name}</h3>
               </div>
-              <p className="max-w-prose text-base leading-relaxed sm:text-lg">{d.what}</p>
-              <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-px overflow-hidden rounded-md border border-border bg-border">
-                <div className="flex flex-col gap-1.5 bg-card px-4 py-3.5">
-                  <dt className="label">{strings.needs}</dt>
-                  <dd className="text-[0.95rem] text-foreground">{d.needs}</dd>
-                </div>
-                <div className="flex flex-col gap-1.5 bg-card px-4 py-3.5">
-                  <dt className="label">{strings.fallback}</dt>
-                  <dd className="text-[0.95rem] text-foreground">{d.fallback}</dd>
-                </div>
-              </dl>
-            </article>
-            <aside className="panel flex flex-[1_1_16rem] flex-col items-center gap-3 p-5">
-              <span className="label self-start">{strings.diagram}</span>
-              <RouteDiagram drill={d} label={`${d.name}: ${d.what}`} />
-              <span className="text-center text-sm text-muted-foreground">{strings.legend}</span>
-            </aside>
-          </div>
+            </div>
+            <p className="text-base leading-relaxed sm:text-lg">{d.what}</p>
+            <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-px overflow-hidden rounded-md border border-border bg-border">
+              <div className="flex flex-col gap-1.5 bg-card px-4 py-3.5">
+                <dt className="label">{strings.needs}</dt>
+                <dd className="text-[0.95rem] text-foreground">{d.needs}</dd>
+              </div>
+              <div className="flex flex-col gap-1.5 bg-card px-4 py-3.5">
+                <dt className="label">{strings.fallback}</dt>
+                <dd className="text-[0.95rem] text-foreground">{d.fallback}</dd>
+              </div>
+            </dl>
+            <figure className="m-0 flex flex-wrap items-end gap-x-6 gap-y-2 rounded-md border border-border bg-panel-0/40 p-4">
+              <div className="flex w-full max-w-60 flex-col gap-2">
+                <span className="label">{strings.diagram}</span>
+                <RouteDiagram drill={d} label={`${d.name}: ${d.what}`} />
+              </div>
+              <figcaption className="text-sm text-muted-foreground">{strings.legend}</figcaption>
+            </figure>
+          </article>
         </TabsPrimitive.Content>
       ))}
     </TabsPrimitive.Root>

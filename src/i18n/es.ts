@@ -81,4 +81,7 @@ export default {
   'assault.autoNote': 'La pinza se puede elegir a mano con 6 hombres, pero AUTO solo la elige con 10 o más.',
   'assault.rulesTitle': 'Reglas generales',
   'assault.drills': 'Ejercicios de asalto',
+  'assault.orderTag': 'Orden sin confirmar',
+  'assault.statDrills': 'Ejercicios',
+  'assault.statChecks': 'Comprobaciones de AUTO',
 } satisfies Record<keyof typeof en, string>;

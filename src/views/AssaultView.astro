@@ -1,12 +1,13 @@
 ---
-import EntryLayout from '@/layouts/EntryLayout.astro';
+import DetailLayout from '@/layouts/DetailLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
-import Callout from '@/components/Callout.astro';
+import Tag from '@/components/Tag.astro';
 import AssaultBar from '@/components/AssaultBar';
-import { getLocale, useTranslations } from '@/i18n';
+import { getLocale, localizePath, useTranslations } from '@/i18n';
 import { ASSAULT_RULES, AUTO_CHECKS, DRILLS, drillAnchor } from '@/data/assault';
 
 const SOURCE_URL = 'https://allthings.how/defilade-assault-drills';
+const INITIAL = 'auto';
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
@@ -21,11 +22,36 @@ const checks = AUTO_CHECKS.map((c) => ({
 const rules = ASSAULT_RULES[locale];
 ---
 
-<EntryLayout title={t('assault.title')} kicker={t('assault.kicker')} heading={t('assault.title')} lede={t('assault.lede')}>
-  <Callout title={t('assault.sourceTitle')}>
-    {t('assault.source')}{' '}
-    <a href={SOURCE_URL} rel="noopener" target="_blank" class="underline">{t('assault.sourceLink')}</a>
-  </Callout>
+<DetailLayout
+  title={t('assault.title')}
+  breadcrumbs={[{ label: t('home.title'), href: localizePath('/', locale) }, { label: t('assault.title') }]}
+  kicker={t('assault.kicker')}
+  heading={t('assault.title')}
+  role={t('assault.lede')}
+  stats={[
+    { label: t('assault.statDrills'), value: DRILLS.length },
+    { label: t('assault.statChecks'), value: AUTO_CHECKS.length },
+  ]}
+  siblings={{
+    title: t('assault.drills'),
+    items: drills.map((d) => ({ label: d.name, href: `#${d.anchor}`, current: d.id === INITIAL })),
+  }}
+  toc={[
+    { id: 'bar', label: t('assault.barTitle') },
+    { id: 'auto', label: t('assault.autoTitle') },
+    { id: 'rules', label: t('assault.rulesTitle') },
+  ]}
+>
+  <div slot="header" class="flex flex-col gap-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <Tag tone="warn">{t('assault.sourceTitle')}</Tag>
+      <Tag>{t('assault.orderTag')}</Tag>
+    </div>
+    <p class="max-w-2xl text-sm text-muted-foreground">
+      {t('assault.source')}{' '}
+      <a href={SOURCE_URL} rel="noopener" target="_blank" class="underline">{t('assault.sourceLink')}</a>
+    </p>
+  </div>
 
   <section aria-labelledby="bar">
     <SectionHeading id="bar" index={1}>{t('assault.barTitle')}</SectionHeading>
@@ -33,7 +59,7 @@ const rules = ASSAULT_RULES[locale];
     <AssaultBar
       client:load
       drills={drills}
-      initial="auto"
+      initial={INITIAL}
       strings={{
         bar: t('assault.bar'),
         label: t('assault.barLabel'),
@@ -48,10 +74,10 @@ const rules = ASSAULT_RULES[locale];
 
   <section aria-labelledby="auto">
     <SectionHeading id="auto" index={2}>{t('assault.autoTitle')}</SectionHeading>
-    <p class="mb-4 max-w-prose text-muted-foreground">{t('assault.autoHint')}</p>
+    <p class="mb-4 text-muted-foreground">{t('assault.autoHint')}</p>
     <ol class="panel divide-y divide-border overflow-hidden">
       {checks.map((c, i) => (
-        <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 px-4 py-3 odd:bg-panel-2/40 sm:grid-cols-[3rem_minmax(0,1fr)_1.5rem_minmax(0,0.8fr)]">
+        <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 px-4 py-3 odd:bg-panel-2/40 sm:grid-cols-[2.5rem_minmax(0,1fr)_1.25rem_minmax(0,0.8fr)]">
           <span class="font-display text-2xl font-bold text-muted-foreground" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <span>{c.when}</span>
           <svg class="hidden size-5 text-brass sm:block" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
@@ -78,4 +104,4 @@ const rules = ASSAULT_RULES[locale];
       ))}
     </div>
   </section>
-</EntryLayout>
+</DetailLayout>
