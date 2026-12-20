@@ -30,7 +30,7 @@ const { title, description, breadcrumbs, kicker, heading, role, stats, siblings,
     <Breadcrumbs items={breadcrumbs} />
     <div class="mt-6 grid gap-10 lg:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,1fr)_12rem]">
       {siblings && (
-        <aside class="hidden lg:block">
+        <aside class="hidden lg:block" transition:name="detail-sidenav" transition:animate="none">
           <div class="sticky top-6"><SideNav title={siblings.title} items={siblings.items} /></div>
         </aside>
       )}
