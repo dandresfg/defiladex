@@ -55,7 +55,8 @@ export default function SiteSearch({ groups, strings }: Props) {
 
   const go = (href: string) => {
     setOpen(false);
-    navigate(href);
+    // Same-page #fragment moves fire no hashchange; pages that react to the hash listen for it.
+    navigate(href).then(() => window.dispatchEvent(new HashChangeEvent('hashchange')));
   };
 
   return (
