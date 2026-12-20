@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { getLocale, useTranslations } from '@/i18n';
+import StatIcon from './StatIcon.astro';
 
 interface Props {
   squad: CollectionEntry<'squads'>;
@@ -27,9 +28,17 @@ const t = useTranslations(locale);
     <h3 class="text-sm">
       {href ? <a href={href} class="no-underline after:absolute after:inset-0">{name}</a> : name}
     </h3>
-    <dl class="mt-1 flex gap-4">
-      <div><dt class="label text-[0.62rem]">{t('stat.supply')}</dt><dd class="font-mono text-sm tabular-nums text-brass-glow">{supply_cost.toLocaleString(locale)}</dd></div>
-      {men !== null && <div><dt class="label text-[0.62rem]">{t('stat.men')}</dt><dd class="font-mono text-sm tabular-nums">{men}</dd></div>}
+    <dl class="mt-1 flex gap-4 font-mono text-sm tabular-nums">
+      <div class="flex flex-row-reverse items-center gap-1.5">
+        <dt><StatIcon kind="supply" label={t('stat.supply')} /></dt>
+        <dd class="text-brass-glow">{supply_cost.toLocaleString(locale)}</dd>
+      </div>
+      {men !== null && (
+        <div class="flex flex-row-reverse items-center gap-1.5">
+          <dt><StatIcon kind="men" label={t('stat.men')} /></dt>
+          <dd>{men}</dd>
+        </div>
+      )}
     </dl>
   </div>
 </article>

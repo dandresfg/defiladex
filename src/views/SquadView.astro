@@ -29,8 +29,8 @@ const units = await getCollection('units', (u) => u.data.faction === artFaction 
 const members = (composition ?? []).map((c) => ({ ...c, unit: units.find((u) => u.data.slug === c.role) }));
 
 const stats = [
-  { label: t('stat.supply'), value: supply_cost.toLocaleString(locale) },
-  ...(men !== null ? [{ label: t('stat.men'), value: men }] : []),
+  { label: t('stat.supply'), value: supply_cost.toLocaleString(locale), icon: 'supply' as const },
+  ...(men !== null ? [{ label: t('stat.men'), value: men, icon: 'men' as const }] : []),
 ];
 ---
 
@@ -42,6 +42,8 @@ const stats = [
   stats={stats}
   siblings={{
     title: t('infantry.squads'),
+    metaIcon: 'supply',
+    metaLabel: t('stat.supply'),
     items: siblings.map((s) => ({
       label: s.data.name,
       href: squadPath(s.id, locale),

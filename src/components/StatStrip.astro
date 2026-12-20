@@ -1,15 +1,30 @@
 ---
+import StatIcon from './StatIcon.astro';
+
 interface Props {
-  stats: Array<{ label: string; value: string | number }>;
+  /** With `icon`, the game's icon replaces the visible label (the label is kept for screen readers). */
+  stats: Array<{ label: string; value: string | number; icon?: 'supply' | 'men' }>;
 }
 const { stats } = Astro.props;
 ---
 
 <dl class="panel grid grid-cols-2 divide-border sm:flex sm:divide-x">
   {stats.map((s) => (
-    <div class="flex-1 px-4 py-3">
-      <dt class="label">{s.label}</dt>
-      <dd class="font-mono text-xl tabular-nums text-brass-glow">{s.value}</dd>
+    <div class="flex flex-1 flex-col-reverse px-4 py-3">
+      {s.icon ? (
+        <>
+          <dd class="flex items-center gap-2 font-mono text-2xl tabular-nums text-brass-glow">
+            {s.value}
+            <StatIcon kind={s.icon} />
+          </dd>
+          <dt class="sr-only">{s.label}</dt>
+        </>
+      ) : (
+        <>
+          <dd class="font-mono text-xl tabular-nums text-brass-glow">{s.value}</dd>
+          <dt class="label">{s.label}</dt>
+        </>
+      )}
     </div>
   ))}
 </dl>
