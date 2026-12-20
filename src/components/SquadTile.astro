@@ -20,11 +20,10 @@ const t = useTranslations(locale);
   <h3 class="text-2xl"><a href={href} class="no-underline after:absolute after:inset-0">{name}</a></h3>
   {men !== null && (
     <p class="flex items-end gap-2">
-      <svg width="20" height="32" viewBox="0 0 20 32" aria-hidden="true">
+      <svg width="20" height="24" viewBox="0 0 20 24" aria-hidden="true">
         <circle cx="10" cy="8" r="5" fill="#cfae88" />
         <path d="M5 7a5 5 0 0110 0z" fill="#2b5ea3" />
         <path d="M3 24c0-8 3-11 7-11s7 3 7 11z" fill="var(--dfl-blue)" />
-        <path d="M6 32l1-8h6l1 8z" fill="#2f2a20" />
       </svg>
       <span class="font-mono text-lg tabular-nums leading-none text-foreground">
         <span aria-hidden="true">×</span> {men}
