@@ -15,7 +15,6 @@ export default {
   'footer.credit': 'Fan-made guide. Defilade and all game art © RBGames. Not affiliated with RBGames.',
   'breadcrumb.label': 'Breadcrumb',
   'toc.title': 'On this page',
-  'faction.label': 'Faction',
   'faction.blue': 'Blue',
   'faction.red': 'Red',
   'faction.rebels': 'Rebels',
@@ -48,10 +47,7 @@ export default {
   'home.obKicker': 'FM-03 // Order of battle',
 
   'infantry.title': 'Infantry',
-  'infantry.kicker': 'Army builder',
-  'infantry.lede': 'Infantry squads you can deploy, per faction.',
   'infantry.squads': 'Squads',
-  'infantry.noSquads': 'The guide has no infantry squads for this faction yet.',
   'squad.kicker': 'Infantry squad',
   'squad.overview': 'Overview',
   'squad.composition': 'Composition',

@@ -1,0 +1,9 @@
+---
+import SquadView from '@/views/SquadView.astro';
+import { getInfantrySquads } from '@/lib/squads';
+
+// No list page: the infantry section opens on the first squad in the left list.
+const [first] = await getInfantrySquads();
+---
+
+<SquadView squad={first} />

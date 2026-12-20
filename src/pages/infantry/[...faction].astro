@@ -1,9 +1,0 @@
----
-import InfantryView from '@/views/InfantryView.astro';
-import { infantryStaticPaths } from '@/lib/routes';
-
-export const getStaticPaths = infantryStaticPaths;
-const { faction } = Astro.props;
----
-
-<InfantryView faction={faction} />

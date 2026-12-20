@@ -17,7 +17,6 @@ export default {
   'footer.credit': 'Guía hecha por fans. Defilade y todo el arte del juego © RBGames. Sin afiliación con RBGames.',
   'breadcrumb.label': 'Ruta de navegación',
   'toc.title': 'En esta página',
-  'faction.label': 'Facción',
   'faction.blue': 'Azul',
   'faction.red': 'Rojo',
   'faction.rebels': 'Rebeldes',
@@ -50,10 +49,7 @@ export default {
   'home.obKicker': 'MC-03 // Orden de batalla',
 
   'infantry.title': 'Infantería',
-  'infantry.kicker': 'Constructor de ejército',
-  'infantry.lede': 'Escuadrones de infantería que puedes desplegar, por facción.',
   'infantry.squads': 'Escuadrones',
-  'infantry.noSquads': 'La guía todavía no tiene escuadrones de infantería de esta facción.',
   'squad.kicker': 'Escuadrón de infantería',
   'squad.overview': 'Resumen',
   'squad.composition': 'Composición',

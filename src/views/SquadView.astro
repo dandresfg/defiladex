@@ -8,8 +8,9 @@ import UnitCard from '@/components/UnitCard.astro';
 import Callout from '@/components/Callout.astro';
 import Panel from '@/components/Panel.astro';
 import Tag from '@/components/Tag.astro';
-import { getLocale, useTranslations } from '@/i18n';
-import { infantryPath, squadPath } from '@/lib/routes';
+import { getLocale, localizePath, useTranslations } from '@/i18n';
+import { squadPath } from '@/lib/routes';
+import { getInfantrySquads } from '@/lib/squads';
 
 interface Props {
   squad: CollectionEntry<'squads'>;
@@ -19,9 +20,7 @@ const { name, supply_cost, men, card, factions, composition } = squad.data;
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 
-const siblings = (await getCollection('squads', (s) => s.data.category === 'infantry')).sort((a, b) =>
-  a.data.name.localeCompare(b.data.name),
-);
+const siblings = await getInfantrySquads();
 
 // Composition roles, shown with the art of the first faction that fields the squad.
 const artFaction = factions[0];
@@ -36,7 +35,7 @@ const stats = [
 
 <DetailLayout
   title={name}
-  breadcrumbs={[{ label: t('infantry.title'), href: infantryPath('blue', locale) }, { label: name }]}
+  breadcrumbs={[{ label: t('home.title'), href: localizePath('/', locale) }, { label: t('infantry.title') }, { label: name }]}
   kicker={t('squad.kicker')}
   heading={name}
   stats={stats}
