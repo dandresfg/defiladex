@@ -1,18 +1,9 @@
 import type { Locale } from '@/i18n';
 import { localizePath } from '@/i18n';
-import type { Faction } from './site';
 
-/** Blue is the default faction, so it lives at the bare section path. */
-export function infantryPath(faction: Faction, locale: Locale): string {
-  return localizePath(faction === 'blue' ? '/infantry/' : `/infantry/${faction}/`, locale);
-}
-
-export function infantryStaticPaths() {
-  return [
-    { params: { faction: undefined }, props: { faction: 'blue' as const } },
-    { params: { faction: 'red' }, props: { faction: 'red' as const } },
-    { params: { faction: 'rebels' }, props: { faction: 'rebels' as const } },
-  ];
+/** Infantry has no list page: /infantry/ opens on the first squad. */
+export function infantryPath(locale: Locale): string {
+  return localizePath('/infantry/', locale);
 }
 
 export function squadPath(id: string, locale: Locale): string {

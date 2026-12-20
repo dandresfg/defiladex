@@ -26,7 +26,7 @@ const vehicles = squads.filter((s) => s.data.category === 'vehicle');
   headingAccent={t('home.headingAccent')}
   lede={t('home.lede')}
 >
-  <ButtonLink slot="actions" href={infantryPath('blue', locale)}>{t('home.cta')}</ButtonLink>
+  <ButtonLink slot="actions" href={infantryPath(locale)}>{t('home.cta')}</ButtonLink>
   <Fragment slot="meta">
     <span>{infantry.length} {t('home.metaSquads')}</span>
     <span>{FACTIONS.length} {t('home.metaFactions')}</span>
@@ -42,7 +42,7 @@ const vehicles = squads.filter((s) => s.data.category === 'vehicle');
         description={t('home.infantry.desc')}
         status={t('home.ready')}
         ready
-        href={infantryPath('blue', locale)}
+        href={infantryPath(locale)}
       />
       <IndexCard
         count={DRILLS.length}
