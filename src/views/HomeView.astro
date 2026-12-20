@@ -8,7 +8,8 @@ import IndexCard from '@/components/IndexCard.astro';
 import SquadTile from '@/components/SquadTile.astro';
 import { getLocale, useTranslations } from '@/i18n';
 import { FACTIONS } from '@/lib/site';
-import { infantryPath, squadPath } from '@/lib/routes';
+import { assaultPath, infantryPath, squadPath } from '@/lib/routes';
+import { DRILLS } from '@/data/assault';
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
@@ -42,6 +43,14 @@ const vehicles = squads.filter((s) => s.data.category === 'vehicle');
         status={t('home.ready')}
         ready
         href={infantryPath('blue', locale)}
+      />
+      <IndexCard
+        count={DRILLS.length}
+        name={t('home.assault.name')}
+        description={t('home.assault.desc')}
+        status={t('home.ready')}
+        ready
+        href={assaultPath(locale)}
       />
       <IndexCard count={vehicles.length} name={t('home.vehicles.name')} description={t('home.vehicles.desc')} status={t('home.soon')} />
     </div>

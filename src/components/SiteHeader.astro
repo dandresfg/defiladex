@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import LangSwitch from './LangSwitch';
 import SiteSearch from './SiteSearch';
-import { squadPath } from '@/lib/routes';
+import { assaultPath, squadPath } from '@/lib/routes';
+import { DRILLS, drillAnchor } from '@/data/assault';
 import { LOCALES, LOCALE_LABELS, getLocale, localizePath, unlocalizePath, useTranslations } from '@/i18n';
 import { NAV } from '@/lib/site';
 
@@ -26,6 +27,14 @@ const searchGroups = [
       href: squadPath(s.id, locale),
       keywords: [t('infantry.squads'), tOther('infantry.squads'), t('nav.infantry'), tOther('nav.infantry')],
       meta: s.data.supply_cost.toLocaleString(locale),
+    })),
+  },
+  {
+    heading: t('assault.drills'),
+    items: DRILLS.map((d) => ({
+      label: d.text[locale].name,
+      href: assaultPath(locale, drillAnchor(d.id)),
+      keywords: [d.text[other].name, t('assault.drills'), tOther('assault.drills'), t('nav.assault'), tOther('nav.assault')],
     })),
   },
 ];

@@ -18,3 +18,7 @@ export function infantryStaticPaths() {
 export function squadPath(id: string, locale: Locale): string {
   return localizePath(`/infantry/squads/${id}/`, locale);
 }
+
+export function assaultPath(locale: Locale, drillAnchor?: string): string {
+  return localizePath('/assault-drills/', locale) + (drillAnchor ? `#${drillAnchor}` : '');
+}
