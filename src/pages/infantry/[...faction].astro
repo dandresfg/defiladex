@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SquadCard from '../../components/SquadCard.astro';
+import UnitCard from '../../components/UnitCard.astro';
+
+// /infantry/ is Blue (the default), /infantry/red/ and /infantry/rebels/ are the others.
+export function getStaticPaths() {
+  return [
+    { params: { faction: undefined }, props: { faction: 'blue' } },
+    { params: { faction: 'red' }, props: { faction: 'red' } },
+    { params: { faction: 'rebels' }, props: { faction: 'rebels' } },
+  ] as const;
+}
+
+const { faction } = Astro.props;
+const FACTIONS = [
+  { id: 'blue', label: 'Blue', href: '/infantry/' },
+  { id: 'red', label: 'Red', href: '/infantry/red/' },
+  { id: 'rebels', label: 'Rebels', href: '/infantry/rebels/' },
+] as const;
+
+const squads = await getCollection(
+  'squads',
+  (s) => s.data.category === 'infantry' && s.data.factions.includes(faction),
+);
+const roles = await getCollection(
+  'units',
+  (u) => u.data.type === 'infantry' && u.data.faction === faction,
+);
+---
+
+<Base title="Infantry">
+  <h1>Infantry</h1>
+  <nav class="tabs" aria-label="Faction">
+    {FACTIONS.map((f) => (
+      <a href={f.href} class={f.id} aria-current={f.id === faction ? 'page' : undefined}>{f.label}</a>
+    ))}
+  </nav>
+
+  {squads.length > 0 && (
+    <section>
+      <h2>Squads</h2>
+      <div class="grid">{squads.map((s) => <SquadCard squad={s} />)}</div>
+    </section>
+  )}
+
+  <section>
+    <h2>Roles</h2>
+    <div class="grid">{roles.map((u) => <UnitCard unit={u} />)}</div>
+  </section>
+</Base>
+
+<style>
+  .tabs { display: flex; gap: 1.5rem; margin-bottom: 2rem; }
+  .tabs a { text-decoration: none; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); padding-bottom: 0.25rem; border-bottom: 2px solid transparent; }
+  .tabs a[aria-current='page'] { color: var(--text); }
+  .tabs a.blue[aria-current='page'] { border-color: var(--blue); }
+  .tabs a.red[aria-current='page'] { border-color: var(--red); }
+  .tabs a.rebels[aria-current='page'] { border-color: var(--rebels); }
+  h2 { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.75rem; }
+</style>

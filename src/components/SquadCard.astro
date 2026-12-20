@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  squad: CollectionEntry<'squads'>;
+}
+const { squad } = Astro.props;
+const { name, supply_cost, men, card } = squad.data;
+---
+
+<article class="squad">
+  <Image src={card} alt={name} width={card.width} height={card.height} />
+  <h3>{name}</h3>
+  <dl>
+    <div><dt>Supply</dt><dd>{supply_cost.toLocaleString('en-US')}</dd></div>
+    {men !== null && <div><dt>Men</dt><dd>{men}</dd></div>}
+  </dl>
+</article>
+
+<style>
+  .squad { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem; }
+  img { display: block; width: 100%; height: auto; image-rendering: auto; }
+  h3 { font-size: 0.9rem; margin: 0.5rem 0 0.25rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  dl { display: flex; gap: 1rem; margin: 0; font-size: 0.85rem; }
+  dt { color: var(--muted); font-size: 0.7rem; text-transform: uppercase; }
+  dd { margin: 0; font-variant-numeric: tabular-nums; }
+</style>
