@@ -1,6 +1,5 @@
 ---
 import DetailLayout from '@/layouts/DetailLayout.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
 import AssaultBar from '@/components/AssaultBar';
 import { getLocale, localizePath, useTranslations } from '@/i18n';
 import { ASSAULT_RULES, AUTO_CHECKS, DRILLS, drillAnchor } from '@/data/assault';
@@ -13,7 +12,7 @@ const t = useTranslations(locale);
 const drills = DRILLS.map((d) => ({ id: d.id, anchor: drillAnchor(d.id), icon: d.icon, route: d.route, ...d.text[locale] }));
 const nameOf = (id: string) => drills.find((d) => d.id === id)?.name ?? id;
 const checks = AUTO_CHECKS.map((c) => ({
-  drill: c.drill,
+  anchor: drillAnchor(c.drill),
   when: c.text[locale].when,
   result: c.text[locale].result ?? nameOf(c.drill),
 }));
@@ -30,60 +29,29 @@ const rules = ASSAULT_RULES[locale];
     items: drills.map((d) => ({ label: d.name, href: `#${d.anchor}`, current: d.id === INITIAL })),
   }}
   toc={[
-    { id: 'bar', label: t('assault.barTitle') },
+    { id: 'drill', label: nameOf(INITIAL) },
     { id: 'auto', label: t('assault.autoTitle') },
     { id: 'rules', label: t('assault.rulesTitle') },
   ]}
 >
-  <section aria-labelledby="bar">
-    <SectionHeading id="bar" index={1}>{t('assault.barTitle')}</SectionHeading>
-    <p class="mb-4 text-muted-foreground">{t('assault.barHint')}</p>
-    <AssaultBar
-      client:load
-      drills={drills}
-      initial={INITIAL}
-      strings={{
-        bar: t('assault.bar'),
-        label: t('assault.barLabel'),
-        needs: t('assault.needs'),
-        fallback: t('assault.fallback'),
-        diagram: t('assault.diagram'),
-        legend: t('assault.legend'),
-        of: t('assault.of'),
-      }}
-    />
-  </section>
-
-  <section aria-labelledby="auto">
-    <SectionHeading id="auto" index={2}>{t('assault.autoTitle')}</SectionHeading>
-    <p class="mb-4 text-muted-foreground">{t('assault.autoHint')}</p>
-    <ol class="panel divide-y divide-border overflow-hidden">
-      {checks.map((c, i) => (
-        <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 px-4 py-3 odd:bg-panel-2/40 sm:grid-cols-[2.5rem_minmax(0,1fr)_1.25rem_minmax(0,0.8fr)]">
-          <span class="font-display text-2xl font-bold text-muted-foreground" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <span>{c.when}</span>
-          <svg class="hidden size-5 text-brass sm:block" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
-          <a
-            href={`#${drillAnchor(c.drill)}`}
-            class="col-start-2 font-display text-lg font-semibold uppercase text-brass-glow no-underline hover:underline sm:col-start-auto"
-          >
-            <span class="sr-only">→ </span>{c.result}
-          </a>
-        </li>
-      ))}
-    </ol>
-    <p class="mt-3 text-sm text-muted-foreground">{t('assault.autoNote')}</p>
-  </section>
-
-  <section aria-labelledby="rules">
-    <SectionHeading id="rules" index={3}>{t('assault.rulesTitle')}</SectionHeading>
-    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-3">
-      {rules.map((r) => (
-        <div class="panel flex flex-col gap-2 p-5">
-          <h3 class="font-mono text-xs font-normal tracking-[0.14em] text-brass">{r.title}</h3>
-          <p class="text-[0.95rem] leading-relaxed">{r.body}</p>
-        </div>
-      ))}
-    </div>
-  </section>
+  <AssaultBar
+    client:load
+    drills={drills}
+    initial={INITIAL}
+    checks={checks}
+    rules={rules}
+    strings={{
+      bar: t('assault.bar'),
+      label: t('assault.barLabel'),
+      needs: t('assault.needs'),
+      fallback: t('assault.fallback'),
+      diagram: t('assault.diagram'),
+      legend: t('assault.legend'),
+      of: t('assault.of'),
+      autoTitle: t('assault.autoTitle'),
+      autoHint: t('assault.autoHint'),
+      autoNote: t('assault.autoNote'),
+      rulesTitle: t('assault.rulesTitle'),
+    }}
+  />
 </DetailLayout>

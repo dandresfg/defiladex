@@ -63,8 +63,6 @@ export default {
 
   'assault.title': 'Tipos de asalto',
   'assault.kicker': 'MC-05 // Ejercicios de asalto',
-  'assault.barTitle': 'La barra de asalto',
-  'assault.barHint': 'Elige un botón para ver qué hace el ejercicio, qué necesita y qué hace el escuadrón si no se cumple.',
   'assault.bar': 'ASALTO',
   'assault.barLabel': 'Ejercicios de asalto',
   'assault.needs': 'Necesita',

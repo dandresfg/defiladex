@@ -61,8 +61,6 @@ export default {
 
   'assault.title': 'Assault drills',
   'assault.kicker': 'FM-05 // Assault drills',
-  'assault.barTitle': 'The assault bar',
-  'assault.barHint': 'Pick a button to see what the drill does, what it needs, and what the squad does instead when that’s missing.',
   'assault.bar': 'ASSAULT',
   'assault.barLabel': 'Assault drills',
   'assault.needs': 'Needs',
