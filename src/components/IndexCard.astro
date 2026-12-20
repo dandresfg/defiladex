@@ -1,0 +1,30 @@
+---
+/** Guide section tile: big count, name, one line, and a ready/soon tag. Links only when href is set. */
+import Tag from './Tag.astro';
+
+interface Props {
+  count: number;
+  name: string;
+  description: string;
+  status: string;
+  ready?: boolean;
+  href?: string;
+}
+const { count, name, description, status, ready = false, href } = Astro.props;
+---
+
+<article
+  class:list={[
+    'panel relative flex min-h-44 flex-col gap-2 p-5 transition-colors',
+    href ? 'hover:border-brass focus-within:border-brass' : 'opacity-70',
+  ]}
+>
+  <div class="flex items-baseline justify-between">
+    <span class="font-display text-5xl font-bold leading-none">{count}</span>
+    <Tag tone={ready ? 'brass' : 'muted'}>{status}</Tag>
+  </div>
+  <h3 class="font-sans text-lg font-semibold normal-case">
+    {href ? <a href={href} class="no-underline after:absolute after:inset-0">{name}</a> : name}
+  </h3>
+  <p class="text-sm text-muted-foreground">{description}</p>
+</article>
