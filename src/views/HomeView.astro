@@ -1,31 +1,56 @@
 ---
+import { getCollection } from 'astro:content';
 import EntryLayout from '@/layouts/EntryLayout.astro';
 import ButtonLink from '@/components/ButtonLink';
 import SectionHeading from '@/components/SectionHeading.astro';
-import Panel from '@/components/Panel.astro';
-import { getLocale, localizePath, useTranslations } from '@/i18n';
-import { NAV } from '@/lib/site';
+import HeroFigure from '@/components/HeroFigure.astro';
+import IndexCard from '@/components/IndexCard.astro';
+import SquadTile from '@/components/SquadTile.astro';
+import { getLocale, useTranslations } from '@/i18n';
+import { FACTIONS } from '@/lib/site';
+import { infantryPath, squadPath } from '@/lib/routes';
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
-const descriptions = { 'nav.infantry': t('home.infantry.desc') } as Record<string, string>;
+
+const squads = await getCollection('squads');
+const infantry = squads.filter((s) => s.data.category === 'infantry');
+const vehicles = squads.filter((s) => s.data.category === 'vehicle');
 ---
 
-<EntryLayout title={t('home.title')} kicker={t('home.kicker')} heading={t('home.heading')} lede={t('home.lede')}>
-  <ButtonLink slot="actions" href={localizePath('/infantry/', locale)}>{t('home.cta')}</ButtonLink>
+<EntryLayout
+  title={t('home.title')}
+  kicker={t('home.kicker')}
+  heading={t('home.heading')}
+  headingAccent={t('home.headingAccent')}
+  lede={t('home.lede')}
+>
+  <ButtonLink slot="actions" href={infantryPath('blue', locale)}>{t('home.cta')}</ButtonLink>
+  <Fragment slot="meta">
+    <span>{infantry.length} {t('home.metaSquads')}</span>
+    <span>{FACTIONS.length} {t('home.metaFactions')}</span>
+  </Fragment>
+  <HeroFigure slot="aside" alt={t('home.figAlt')} tag={t('home.figTag')} caption={t('home.figCaption')} />
 
-  <section aria-labelledby="sections">
-    <SectionHeading id="sections" index={1}>{t('home.sections')}</SectionHeading>
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {NAV.map((item, i) => (
-        <Panel as="article" class="relative p-5 transition-colors hover:border-brass focus-within:border-brass">
-          <p class="font-mono text-xs text-brass">{String(i + 1).padStart(2, '0')}</p>
-          <h3 class="mt-2 text-2xl">
-            <a href={localizePath(item.href, locale)} class="no-underline after:absolute after:inset-0">{t(item.key)}</a>
-          </h3>
-          {descriptions[item.key] && <p class="mt-2 text-sm text-muted-foreground">{descriptions[item.key]}</p>}
-        </Panel>
-      ))}
+  <section aria-labelledby="index">
+    <SectionHeading id="index" kicker={t('home.indexKicker')}>{t('home.index')}</SectionHeading>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <IndexCard
+        count={infantry.length}
+        name={t('home.infantry.name')}
+        description={t('home.infantry.desc')}
+        status={t('home.ready')}
+        ready
+        href={infantryPath('blue', locale)}
+      />
+      <IndexCard count={vehicles.length} name={t('home.vehicles.name')} description={t('home.vehicles.desc')} status={t('home.soon')} />
+    </div>
+  </section>
+
+  <section aria-labelledby="order-of-battle">
+    <SectionHeading id="order-of-battle" kicker={t('home.obKicker')}>{t('infantry.squads')}</SectionHeading>
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] gap-3">
+      {infantry.map((s, i) => <SquadTile squad={s} index={i + 1} href={squadPath(s.id, locale)} />)}
     </div>
   </section>
 </EntryLayout>

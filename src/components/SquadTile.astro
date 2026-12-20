@@ -1,0 +1,40 @@
+---
+/** Order-of-battle tile: number, name, soldier × men, and supply. */
+import type { CollectionEntry } from 'astro:content';
+import StatIcon from './StatIcon.astro';
+import { getLocale, useTranslations } from '@/i18n';
+
+interface Props {
+  squad: CollectionEntry<'squads'>;
+  index: number;
+  href: string;
+}
+const { squad, index, href } = Astro.props;
+const { name, supply_cost, men } = squad.data;
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+
+<article class="panel relative flex flex-col gap-3 p-4 transition-colors hover:border-brass focus-within:border-brass">
+  <span class="font-mono text-xs text-muted-foreground">{String(index).padStart(2, '0')}</span>
+  <h3 class="text-2xl"><a href={href} class="no-underline after:absolute after:inset-0">{name}</a></h3>
+  {men !== null && (
+    <p class="flex items-end gap-2">
+      <svg width="20" height="24" viewBox="0 0 20 24" aria-hidden="true">
+        <circle cx="10" cy="8" r="5" fill="#cfae88" />
+        <path d="M5 7a5 5 0 0110 0z" fill="#2b5ea3" />
+        <path d="M3 24c0-8 3-11 7-11s7 3 7 11z" fill="var(--dfl-blue)" />
+      </svg>
+      <span class="font-mono text-lg tabular-nums leading-none text-foreground">
+        <span aria-hidden="true">×</span> {men}
+        <span class="sr-only">{t('stat.men')}</span>
+      </span>
+    </p>
+  )}
+  <dl class="flex gap-4 border-t border-border pt-2.5 font-mono text-sm tabular-nums">
+    <div class="flex flex-row-reverse items-center gap-1.5">
+      <dt><StatIcon kind="supply" label={t('stat.supply')} /></dt>
+      <dd class="text-brass-glow">{supply_cost.toLocaleString(locale)}</dd>
+    </div>
+  </dl>
+</article>

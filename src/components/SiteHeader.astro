@@ -1,11 +1,41 @@
 ---
+import { getCollection } from 'astro:content';
 import LangSwitch from './LangSwitch';
+import SiteSearch from './SiteSearch';
+import { squadPath } from '@/lib/routes';
 import { LOCALES, LOCALE_LABELS, getLocale, localizePath, unlocalizePath, useTranslations } from '@/i18n';
 import { NAV } from '@/lib/site';
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const here = unlocalizePath(Astro.url.pathname);
+const other = locale === 'en' ? 'es' : 'en';
+const tOther = useTranslations(other);
+const squads = (await getCollection('squads', (s) => s.data.category === 'infantry')).sort((a, b) =>
+  a.data.name.localeCompare(b.data.name),
+);
+const searchGroups = [
+  {
+    heading: t('search.sections'),
+    items: NAV.map((n) => ({ label: t(n.key), href: localizePath(n.href, locale), keywords: [tOther(n.key)] })),
+  },
+  {
+    heading: t('infantry.squads'),
+    items: squads.map((s) => ({
+      label: s.data.name,
+      href: squadPath(s.id, locale),
+      keywords: [t('infantry.squads'), tOther('infantry.squads'), t('nav.infantry'), tOther('nav.infantry')],
+      meta: s.data.supply_cost.toLocaleString(locale),
+    })),
+  },
+];
+const searchStrings = {
+  button: t('search.button'),
+  placeholder: t('search.placeholder'),
+  empty: t('search.empty'),
+  title: t('search.title'),
+  description: t('search.description'),
+};
 const langOptions = LOCALES.map((l) => ({ locale: l, label: LOCALE_LABELS[l], href: localizePath(here, l) }));
 ---
 
@@ -39,7 +69,8 @@ const langOptions = LOCALES.map((l) => ({ locale: l, label: LOCALE_LABELS[l], hr
         })}
       </ul>
     </nav>
-    <div class="ml-auto">
+    <div class="ml-auto flex items-center gap-3">
+      <SiteSearch client:idle groups={searchGroups} strings={searchStrings} />
       <LangSwitch client:load current={locale} label={t('lang.label')} options={langOptions} />
     </div>
   </div>

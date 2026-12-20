@@ -1,14 +1,26 @@
 ---
-/** Numbered section heading, e.g. "01  Units". */
+/**
+ * Section heading. Two looks:
+ * - numbered: "01  Units" with a rule under it (detail and list pages)
+ * - kicker: a small brass code line over a large title (entry pages), e.g. "FM-02 // Index"
+ */
 interface Props {
   id?: string;
   index?: number;
+  kicker?: string;
   as?: 'h2' | 'h3';
 }
-const { id, index, as: Tag = 'h2' } = Astro.props;
+const { id, index, kicker, as: Tag = 'h2' } = Astro.props;
 ---
 
-<div class="mb-5 flex items-baseline gap-3 border-b border-border pb-2">
-  {index !== undefined && <span class="font-mono text-sm text-brass" aria-hidden="true">{String(index).padStart(2, '0')}</span>}
-  <Tag id={id} class="scroll-mt-24 text-2xl sm:text-3xl"><slot /></Tag>
-</div>
+{kicker ? (
+  <div class="mb-6 flex flex-col gap-2">
+    <p class="kicker">{kicker}</p>
+    <Tag id={id} class="scroll-mt-24 text-4xl sm:text-5xl"><slot /></Tag>
+  </div>
+) : (
+  <div class="mb-5 flex items-baseline gap-3 border-b border-border pb-2">
+    {index !== undefined && <span class="font-mono text-sm text-brass" aria-hidden="true">{String(index).padStart(2, '0')}</span>}
+    <Tag id={id} class="scroll-mt-24 text-2xl sm:text-3xl"><slot /></Tag>
+  </div>
+)}
