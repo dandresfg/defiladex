@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import DetailLayout from '@/layouts/DetailLayout.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import CardGrid from '@/components/CardGrid.astro';
+import UnitCard from '@/components/UnitCard.astro';
+import Callout from '@/components/Callout.astro';
+import Panel from '@/components/Panel.astro';
+import Tag from '@/components/Tag.astro';
+import { getLocale, useTranslations } from '@/i18n';
+import { infantryPath, squadPath } from '@/lib/routes';
+
+interface Props {
+  squad: CollectionEntry<'squads'>;
+}
+const { squad } = Astro.props;
+const { name, supply_cost, men, card, factions, composition } = squad.data;
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+const siblings = (await getCollection('squads', (s) => s.data.category === 'infantry')).sort((a, b) =>
+  a.data.name.localeCompare(b.data.name),
+);
+
+// Composition roles, shown with the art of the first faction that fields the squad.
+const artFaction = factions[0];
+const units = await getCollection('units', (u) => u.data.faction === artFaction && u.data.type === 'infantry');
+const members = (composition ?? []).map((c) => ({ ...c, unit: units.find((u) => u.data.slug === c.role) }));
+
+const stats = [
+  { label: t('stat.supply'), value: supply_cost.toLocaleString(locale) },
+  ...(men !== null ? [{ label: t('stat.men'), value: men }] : []),
+];
+---
+
+<DetailLayout
+  title={name}
+  breadcrumbs={[{ label: t('infantry.title'), href: infantryPath('blue', locale) }, { label: name }]}
+  kicker={t('squad.kicker')}
+  heading={name}
+  stats={stats}
+  siblings={{
+    title: t('infantry.squads'),
+    items: siblings.map((s) => ({
+      label: s.data.name,
+      href: squadPath(s.id, locale),
+      current: s.id === squad.id,
+      meta: s.data.supply_cost.toLocaleString(locale),
+    })),
+  }}
+  toc={[
+    { id: 'overview', label: t('squad.overview') },
+    { id: 'composition', label: t('squad.composition') },
+  ]}
+>
+  <div slot="header" class="flex flex-wrap items-center gap-2">
+    <span class="label">{t('squad.factions')}</span>
+    {factions.map((f) => <Tag tone={f}>{t(`faction.${f}`)}</Tag>)}
+  </div>
+
+  <section aria-labelledby="overview">
+    <SectionHeading id="overview" index={1}>{t('squad.overview')}</SectionHeading>
+    <Panel as="figure" class="m-0 inline-flex p-3">
+      <Image src={card} alt={`${t('squad.cardAlt')} ${name}`} width={card.width} height={card.height} class="native" />
+    </Panel>
+  </section>
+
+  <section aria-labelledby="composition">
+    <SectionHeading id="composition" index={2}>{t('squad.composition')}</SectionHeading>
+    {members.length > 0 ? (
+      <CardGrid>
+        {members.map((m) => (
+          <div class="relative">
+            {m.unit ? <UnitCard unit={m.unit} /> : <Panel class="p-3 font-display uppercase">{m.role}</Panel>}
+            <span class="absolute right-2 top-2"><Tag tone="brass">×{m.count}</Tag></span>
+          </div>
+        ))}
+      </CardGrid>
+    ) : (
+      <Callout>{t('squad.compositionMissing')}</Callout>
+    )}
+  </section>
+</DetailLayout>

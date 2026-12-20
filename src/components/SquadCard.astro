@@ -5,19 +5,28 @@ import { getLocale, useTranslations } from '@/i18n';
 
 interface Props {
   squad: CollectionEntry<'squads'>;
+  /** Link to the squad's detail page. The whole card becomes clickable. */
+  href?: string;
 }
-const { squad } = Astro.props;
+const { squad, href } = Astro.props;
 const { name, supply_cost, men, card } = squad.data;
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 ---
 
-<article class="panel flex flex-col overflow-hidden transition-colors hover:border-brass">
+<article
+  class:list={[
+    'panel relative flex flex-col overflow-hidden transition-colors',
+    href && 'hover:border-brass focus-within:border-brass',
+  ]}
+>
   <div class="flex justify-center bg-panel-0/60 p-2">
     <Image src={card} alt="" width={card.width} height={card.height} class="native" />
   </div>
   <div class="border-t border-border px-2 py-1.5">
-    <h3 class="text-sm">{name}</h3>
+    <h3 class="text-sm">
+      {href ? <a href={href} class="no-underline after:absolute after:inset-0">{name}</a> : name}
+    </h3>
     <dl class="mt-1 flex gap-4">
       <div><dt class="label text-[0.62rem]">{t('stat.supply')}</dt><dd class="font-mono text-sm tabular-nums text-brass-glow">{supply_cost.toLocaleString(locale)}</dd></div>
       {men !== null && <div><dt class="label text-[0.62rem]">{t('stat.men')}</dt><dd class="font-mono text-sm tabular-nums">{men}</dd></div>}

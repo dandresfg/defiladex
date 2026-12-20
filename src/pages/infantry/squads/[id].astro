@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import SquadView from '@/views/SquadView.astro';
+
+export async function getStaticPaths() {
+  const squads = await getCollection('squads', (s) => s.data.category === 'infantry');
+  return squads.map((squad) => ({ params: { id: squad.id }, props: { squad } }));
+}
+const { squad } = Astro.props;
+---
+
+<SquadView squad={squad} />

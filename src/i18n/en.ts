@@ -30,4 +30,10 @@ export default {
   'infantry.lede': 'Infantry roles and the squads that deploy them, per faction.',
   'infantry.squads': 'Squads',
   'infantry.roles': 'Roles',
+  'squad.kicker': 'Infantry squad',
+  'squad.overview': 'Overview',
+  'squad.composition': 'Composition',
+  'squad.compositionMissing': 'Which roles make up this squad isn’t in the guide’s data yet.',
+  'squad.factions': 'Used by',
+  'squad.cardAlt': 'In-game deploy card for',
 } as const;
