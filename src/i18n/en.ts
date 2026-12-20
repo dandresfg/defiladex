@@ -61,12 +61,6 @@ export default {
 
   'assault.title': 'Assault drills',
   'assault.kicker': 'FM-05 // Assault drills',
-  'assault.lede': 'The ASSAULT row sets how a squad goes in when it attacks. Pin a drill, or let the squad leader choose with AUTO.',
-  'assault.sourceTitle': 'Unofficial source',
-  'assault.source': 'Drill details come from an unofficial write-up on allthings.how, not from the game files. The order of the buttons hasn’t been checked in game, and the icons are placeholders.',
-  'assault.sourceLink': 'Read the source',
-  'assault.barTitle': 'The assault bar',
-  'assault.barHint': 'Pick a button to see what the drill does, what it needs, and what the squad does instead when that’s missing.',
   'assault.bar': 'ASSAULT',
   'assault.barLabel': 'Assault drills',
   'assault.needs': 'Needs',

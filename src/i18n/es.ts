@@ -63,12 +63,6 @@ export default {
 
   'assault.title': 'Tipos de asalto',
   'assault.kicker': 'MC-05 // Ejercicios de asalto',
-  'assault.lede': 'La fila ASSAULT define cómo entra el escuadrón cuando ataca. Puedes fijar un ejercicio o dejar que el líder elija con AUTO.',
-  'assault.sourceTitle': 'Fuente no oficial',
-  'assault.source': 'Los detalles de cada ejercicio vienen de un artículo no oficial de allthings.how, no de los archivos del juego. El orden de los botones no está comprobado en el juego y los iconos son provisionales.',
-  'assault.sourceLink': 'Ver la fuente',
-  'assault.barTitle': 'La barra de asalto',
-  'assault.barHint': 'Elige un botón para ver qué hace el ejercicio, qué necesita y qué hace el escuadrón si no se cumple.',
   'assault.bar': 'ASALTO',
   'assault.barLabel': 'Ejercicios de asalto',
   'assault.needs': 'Necesita',
