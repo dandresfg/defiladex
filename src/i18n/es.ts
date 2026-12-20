@@ -6,7 +6,7 @@ export default {
   'site.description': 'Guía hecha por fans de Defilade: escuadrones, unidades y vehículos con los números del juego.',
   'nav.label': 'Principal',
   'nav.infantry': 'Infantería',
-  'nav.assault': 'Tipos de asalto',
+  'nav.assault': 'Asaltos',
   'search.button': 'Buscar en la guía',
   'search.placeholder': 'Nombre de escuadrón o sección…',
   'search.empty': 'Todavía no hay nada con ese nombre.',

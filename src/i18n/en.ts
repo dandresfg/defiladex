@@ -4,7 +4,7 @@ export default {
   'site.description': 'A fan-made field guide to Defilade: squads, units and vehicles with the in-game numbers.',
   'nav.label': 'Main',
   'nav.infantry': 'Infantry',
-  'nav.assault': 'Assault drills',
+  'nav.assault': 'Assaults',
   'search.button': 'Search the guide',
   'search.placeholder': 'Squad or section name…',
   'search.empty': 'Nothing matches that yet.',

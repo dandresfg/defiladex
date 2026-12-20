@@ -13,7 +13,7 @@ import OnThisPage from '@/components/OnThisPage.astro';
 interface Props {
   title: string;
   description?: string;
-  breadcrumbs: Array<{ label: string; href?: string }>;
+  breadcrumbs: Array<{ label: string; href?: string; id?: string }>;
   kicker?: string;
   heading: string;
   /** One line under the name, e.g. what the squad is for. */

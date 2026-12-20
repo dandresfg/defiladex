@@ -44,7 +44,8 @@ const stats = [
     metaIcon: 'supply',
     metaLabel: t('stat.supply'),
     items: siblings.map((s) => ({
-      label: s.data.name,
+      // Left list drops the trailing "Team" / "Squad" ("AT Team" → "AT").
+      label: s.data.name.replace(/\s+(Team|Squad)$/i, ''),
       href: squadPath(s.id, locale),
       current: s.id === squad.id,
       meta: s.data.supply_cost.toLocaleString(locale),
