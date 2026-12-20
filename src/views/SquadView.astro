@@ -1,31 +1,41 @@
 ---
-import { Image } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import DetailLayout from '@/layouts/DetailLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import CardGrid from '@/components/CardGrid.astro';
 import UnitCard from '@/components/UnitCard.astro';
+import MatchupBoard from '@/components/MatchupBoard.astro';
 import Callout from '@/components/Callout.astro';
-import Panel from '@/components/Panel.astro';
 import Tag from '@/components/Tag.astro';
-import { getLocale, localizePath, useTranslations } from '@/i18n';
+import { getLocale, localizePath, useTranslations, type UIKey } from '@/i18n';
 import { squadPath } from '@/lib/routes';
 import { getInfantrySquads } from '@/lib/squads';
+import { MATCHUP_PATCH, matchupsFor } from '@/data/matchups';
 
 interface Props {
   squad: CollectionEntry<'squads'>;
 }
 const { squad } = Astro.props;
-const { name, supply_cost, men, card, factions, composition } = squad.data;
+const { name, supply_cost, men, factions, composition } = squad.data;
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 
 const siblings = await getInfantrySquads();
 
-// Composition roles, shown with the art of the first faction that fields the squad.
-const artFaction = factions[0];
-const units = await getCollection('units', (u) => u.data.faction === artFaction && u.data.type === 'infantry');
-const members = (composition ?? []).map((c) => ({ ...c, unit: units.find((u) => u.data.slug === c.role) }));
+// Composition roles, shown with the art of the first faction that fields the squad,
+// or of any faction that has it (MANPADS art only exists for Rebels).
+const units = await getCollection('units', (u) => u.data.type === 'infantry');
+const order = [...factions, 'blue', 'red', 'rebels'];
+const artFor = (role: string) =>
+  units
+    .filter((u) => u.data.slug === role)
+    .sort((a, b) => order.indexOf(a.data.faction) - order.indexOf(b.data.faction))[0];
+const roleKey = (role: string) => `squad.role.${role}` as UIKey;
+const members = (composition ?? []).map((c) => ({ ...c, unit: artFor(c.role) }));
+const needsResearch = members.some((m) => m.requires === 'research');
+
+const matchups = matchupsFor(squad.id, locale);
+const byId = new Map(siblings.map((s) => [s.id, s]));
 
 const stats = [
   { label: t('stat.supply'), value: supply_cost.toLocaleString(locale), icon: 'supply' as const },
@@ -52,8 +62,8 @@ const stats = [
     })),
   }}
   toc={[
-    { id: 'overview', label: t('squad.overview') },
     { id: 'composition', label: t('squad.composition') },
+    ...(matchups ? [{ id: 'matchups', label: t('squad.matchups') }] : []),
   ]}
 >
   <div slot="header" class="flex flex-wrap items-center gap-2">
@@ -61,26 +71,45 @@ const stats = [
     {factions.map((f) => <Tag tone={f}>{t(`faction.${f}`)}</Tag>)}
   </div>
 
-  <section aria-labelledby="overview">
-    <SectionHeading id="overview" index={1}>{t('squad.overview')}</SectionHeading>
-    <Panel as="figure" class="m-0 inline-flex p-3">
-      <Image src={card} alt={`${t('squad.cardAlt')} ${name}`} width={card.width} height={card.height} class="native" />
-    </Panel>
-  </section>
-
   <section aria-labelledby="composition">
-    <SectionHeading id="composition" index={2}>{t('squad.composition')}</SectionHeading>
+    <SectionHeading id="composition" index={1}>{t('squad.composition')}</SectionHeading>
     {members.length > 0 ? (
-      <CardGrid>
-        {members.map((m) => (
-          <div class="relative">
-            {m.unit ? <UnitCard unit={m.unit} /> : <Panel class="p-3 font-display uppercase">{m.role}</Panel>}
-            <span class="absolute right-2 top-2"><Tag tone="brass">×{m.count}</Tag></span>
-          </div>
-        ))}
-      </CardGrid>
+      <>
+        <CardGrid>
+          {members.map((m) => (
+            <div class="relative grid">
+              {m.unit ? (
+                <UnitCard unit={m.unit} />
+              ) : (
+                <figure class="panel m-0 flex w-full flex-col overflow-hidden">
+                  <div class="flex min-h-24 flex-1 items-center justify-center bg-panel-0/60 p-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted-foreground">
+                    {t('squad.noArt')}
+                  </div>
+                  <figcaption class="w-full border-t border-border px-2 py-1.5 font-display text-sm font-semibold uppercase tracking-wide">
+                    {t(roleKey(m.role))}
+                  </figcaption>
+                </figure>
+              )}
+              <span class="absolute right-2 top-2"><Tag tone="brass">×{m.count}</Tag></span>
+              {m.requires === 'research' && (
+                <span class="absolute left-2 top-2"><Tag tone="warn">{t('squad.needsResearch')}</Tag></span>
+              )}
+            </div>
+          ))}
+        </CardGrid>
+        {needsResearch && <p class="mt-3 text-sm text-muted-foreground">{t('squad.researchNote')}</p>}
+        <p class="mt-2 text-xs text-muted-foreground">{t('squad.compositionSource')}</p>
+      </>
     ) : (
       <Callout>{t('squad.compositionMissing')}</Callout>
     )}
   </section>
+
+  {matchups && (
+    <section aria-labelledby="matchups">
+      <SectionHeading id="matchups" index={2}>{t('squad.matchups')}</SectionHeading>
+      <MatchupBoard rows={matchups} squads={byId} />
+      <Callout>{t('squad.matchupsNote').replace('{patch}', MATCHUP_PATCH)}</Callout>
+    </section>
+  )}
 </DetailLayout>

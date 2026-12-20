@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { getLocale, useTranslations, type UIKey } from '@/i18n';
+import { squadPath } from '@/lib/routes';
+import type { MatchupRow } from '@/data/matchups';
+
+interface Props {
+  rows: MatchupRow[];
+  squads: Map<string, CollectionEntry<'squads'>>;
+}
+const { rows, squads } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+/** Diverging scale: every other squad, best pick first. The bar goes right for good picks, left for bad. */
+const scoreLabel = (s: number) => t(`squad.score.${s}` as UIKey);
+const shortName = (n: string) => n.replace(/\s+(Team|Squad|Section|Pair)$/i, '');
+const sorted = [...rows].sort((a, b) => b.score - a.score);
+---
+
+<div class="panel p-4">
+  <div class="mb-2 grid gap-3 sm:grid-cols-[9rem_1fr] font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted-foreground">
+    <span class="hidden sm:block"></span>
+    <div class="grid grid-cols-2">
+      <span class="text-warn">← {t('squad.dontSend')}</span>
+      <span class="text-right text-rebels">{t('squad.sendAgainst')} →</span>
+    </div>
+  </div>
+  <ul class="m-0 list-none space-y-2 p-0">
+    {sorted.map((r) => {
+      const s = squads.get(r.id)!;
+      const pct = (Math.abs(r.score) / 2) * 50;
+      return (
+        <li class="grid gap-1.5 sm:grid-cols-[9rem_1fr] sm:items-center sm:gap-3" title={r.reason}>
+          <a href={squadPath(r.id, locale)} class="flex items-center gap-2 no-underline hover:text-brass">
+            <Image src={s.data.card} alt="" width={s.data.card.width} height={s.data.card.height} class="native h-8 w-auto rounded-sm" />
+            <span class="truncate font-display text-sm font-semibold uppercase tracking-wide">{shortName(s.data.name)}</span>
+          </a>
+          <div>
+            <div class="relative h-5 rounded-sm bg-panel-0/60">
+              <span class="absolute inset-y-0 left-1/2 w-px bg-border-strong" />
+              {r.score === 0 ? (
+                <span class="absolute left-1/2 top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-muted-foreground" />
+              ) : (
+                <span
+                  class:list={['absolute inset-y-0.5 rounded-sm', r.score > 0 ? 'bg-rebels/80' : 'bg-warn/80']}
+                  style={r.score > 0 ? `left:50%;width:${pct}%` : `right:50%;width:${pct}%`}
+                />
+              )}
+            </div>
+            <p class="mt-0.5 text-xs leading-snug text-muted-foreground">
+              <span class:list={['font-mono uppercase tracking-[0.1em]', r.score > 0 ? 'text-rebels' : r.score < 0 ? 'text-warn' : '']}>{scoreLabel(r.score)}</span>
+              {' · '}{r.reason}
+            </p>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+</div>
