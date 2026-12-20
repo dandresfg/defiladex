@@ -1,0 +1,54 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>{title} · Defiladex</title>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">Defiladex</a>
+      <nav><a href="/infantry/">Infantry</a></nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      Fan-made guide. Defilade and all game art © RBGames. Not affiliated with RBGames.
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #0b0c0e;
+    --surface: #141619;
+    --border: #23262b;
+    --text: #e6e3dc;
+    --muted: #8b8f96;
+    --blue: #4a8fe0;
+    --red: #e0603a;
+    --rebels: #3fbf6a;
+    --accent: #d9a441;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+  header, main, footer { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem; }
+  header { display: flex; gap: 2rem; align-items: center; border-bottom: 1px solid var(--border); }
+  header nav a, .brand { text-decoration: none; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.85rem; }
+  .brand { font-weight: 700; }
+  footer { color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 3rem; }
+</style>

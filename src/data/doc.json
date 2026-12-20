@@ -1,0 +1,885 @@
+{
+  "source": "In-game screenshots by Diego, 2026-12-20. All art (c) RBGames.",
+  "notes": {
+    "card": "Army-builder card with in-game label, full color (unit selected).",
+    "art": "Same image with label and count removed.",
+    "*_inactive": "Muted look the game uses for unselected units. Missing for Red T-90 and BMP.",
+    "squads": "In-match deploy menu (squads, vehicles, strikes). Shown when playing Blue or Red; screenshots are the default Blue view. supply_cost = crate number, men = crew/squad size."
+  },
+  "army_builder": {
+    "blue": [
+      {
+        "name": "Rifleman",
+        "id": "rifleman",
+        "type": "infantry",
+        "card": "assets/cards/blue/rifleman.png",
+        "art": "assets/art/blue/rifleman.png",
+        "card_inactive": "assets/cards-inactive/blue/rifleman.png",
+        "art_inactive": "assets/art-inactive/blue/rifleman.png"
+      },
+      {
+        "name": "Gunner",
+        "id": "gunner",
+        "type": "infantry",
+        "card": "assets/cards/blue/gunner.png",
+        "art": "assets/art/blue/gunner.png",
+        "card_inactive": "assets/cards-inactive/blue/gunner.png",
+        "art_inactive": "assets/art-inactive/blue/gunner.png"
+      },
+      {
+        "name": "Marksman",
+        "id": "marksman",
+        "type": "infantry",
+        "card": "assets/cards/blue/marksman.png",
+        "art": "assets/art/blue/marksman.png",
+        "card_inactive": "assets/cards-inactive/blue/marksman.png",
+        "art_inactive": "assets/art-inactive/blue/marksman.png"
+      },
+      {
+        "name": "Medic",
+        "id": "medic",
+        "type": "infantry",
+        "card": "assets/cards/blue/medic.png",
+        "art": "assets/art/blue/medic.png",
+        "card_inactive": "assets/cards-inactive/blue/medic.png",
+        "art_inactive": "assets/art-inactive/blue/medic.png"
+      },
+      {
+        "name": "RPG",
+        "id": "rpg",
+        "type": "infantry",
+        "card": "assets/cards/blue/rpg.png",
+        "art": "assets/art/blue/rpg.png",
+        "card_inactive": "assets/cards-inactive/blue/rpg.png",
+        "art_inactive": "assets/art-inactive/blue/rpg.png"
+      },
+      {
+        "name": "Drone Op",
+        "id": "drone-op",
+        "type": "infantry",
+        "card": "assets/cards/blue/drone-op.png",
+        "art": "assets/art/blue/drone-op.png",
+        "card_inactive": "assets/cards-inactive/blue/drone-op.png",
+        "art_inactive": "assets/art-inactive/blue/drone-op.png"
+      },
+      {
+        "name": "Mortar Team",
+        "id": "mortar-team",
+        "type": "infantry",
+        "card": "assets/cards/blue/mortar-team.png",
+        "art": "assets/art/blue/mortar-team.png",
+        "card_inactive": "assets/cards-inactive/blue/mortar-team.png",
+        "art_inactive": "assets/art-inactive/blue/mortar-team.png"
+      },
+      {
+        "name": "Engineer",
+        "id": "engineer",
+        "type": "infantry",
+        "card": "assets/cards/blue/engineer.png",
+        "art": "assets/art/blue/engineer.png",
+        "card_inactive": "assets/cards-inactive/blue/engineer.png",
+        "art_inactive": "assets/art-inactive/blue/engineer.png"
+      },
+      {
+        "name": "ATGM Team",
+        "id": "atgm-team",
+        "type": "infantry",
+        "card": "assets/cards/blue/atgm-team.png",
+        "art": "assets/art/blue/atgm-team.png",
+        "card_inactive": "assets/cards-inactive/blue/atgm-team.png",
+        "art_inactive": "assets/art-inactive/blue/atgm-team.png"
+      },
+      {
+        "name": "Recon Squad",
+        "id": "recon-squad",
+        "type": "infantry",
+        "card": "assets/cards/blue/recon-squad.png",
+        "art": "assets/art/blue/recon-squad.png",
+        "card_inactive": "assets/cards-inactive/blue/recon-squad.png",
+        "art_inactive": "assets/art-inactive/blue/recon-squad.png"
+      },
+      {
+        "name": "2A7V",
+        "id": "2a7v",
+        "type": "vehicle",
+        "card": "assets/cards/blue/2a7v.png",
+        "art": "assets/art/blue/2a7v.png",
+        "card_inactive": "assets/cards-inactive/blue/2a7v.png",
+        "art_inactive": "assets/art-inactive/blue/2a7v.png"
+      },
+      {
+        "name": "Utility Vehicle",
+        "id": "utility-vehicle",
+        "type": "vehicle",
+        "card": "assets/cards/blue/utility-vehicle.png",
+        "art": "assets/art/blue/utility-vehicle.png",
+        "card_inactive": "assets/cards-inactive/blue/utility-vehicle.png",
+        "art_inactive": "assets/art-inactive/blue/utility-vehicle.png"
+      },
+      {
+        "name": "M2A3",
+        "id": "m2a3",
+        "type": "vehicle",
+        "card": "assets/cards/blue/m2a3.png",
+        "art": "assets/art/blue/m2a3.png",
+        "card_inactive": "assets/cards-inactive/blue/m2a3.png",
+        "art_inactive": "assets/art-inactive/blue/m2a3.png"
+      },
+      {
+        "name": "M1130",
+        "id": "m1130",
+        "type": "vehicle",
+        "card": "assets/cards/blue/m1130.png",
+        "art": "assets/art/blue/m1130.png",
+        "card_inactive": "assets/cards-inactive/blue/m1130.png",
+        "art_inactive": "assets/art-inactive/blue/m1130.png"
+      },
+      {
+        "name": "M119 Howitzer",
+        "id": "m119-howitzer",
+        "type": "vehicle",
+        "card": "assets/cards/blue/m119-howitzer.png",
+        "art": "assets/art/blue/m119-howitzer.png",
+        "card_inactive": "assets/cards-inactive/blue/m119-howitzer.png",
+        "art_inactive": "assets/art-inactive/blue/m119-howitzer.png"
+      },
+      {
+        "name": "AH-64 Gunship",
+        "id": "ah-64-gunship",
+        "type": "vehicle",
+        "card": "assets/cards/blue/ah-64-gunship.png",
+        "art": "assets/art/blue/ah-64-gunship.png",
+        "card_inactive": "assets/cards-inactive/blue/ah-64-gunship.png",
+        "art_inactive": "assets/art-inactive/blue/ah-64-gunship.png"
+      },
+      {
+        "name": "UH-60",
+        "id": "uh-60",
+        "type": "vehicle",
+        "card": "assets/cards/blue/uh-60.png",
+        "art": "assets/art/blue/uh-60.png",
+        "card_inactive": "assets/cards-inactive/blue/uh-60.png",
+        "art_inactive": "assets/art-inactive/blue/uh-60.png"
+      },
+      {
+        "name": "Flakpanzer",
+        "id": "flakpanzer",
+        "type": "vehicle",
+        "card": "assets/cards/blue/flakpanzer.png",
+        "art": "assets/art/blue/flakpanzer.png",
+        "card_inactive": "assets/cards-inactive/blue/flakpanzer.png",
+        "art_inactive": "assets/art-inactive/blue/flakpanzer.png"
+      },
+      {
+        "name": "MRAP",
+        "id": "mrap",
+        "type": "vehicle",
+        "card": "assets/cards/blue/mrap.png",
+        "art": "assets/art/blue/mrap.png",
+        "card_inactive": "assets/cards-inactive/blue/mrap.png",
+        "art_inactive": "assets/art-inactive/blue/mrap.png"
+      },
+      {
+        "name": "Digger",
+        "id": "digger",
+        "type": "vehicle",
+        "card": "assets/cards/blue/digger.png",
+        "art": "assets/art/blue/digger.png",
+        "card_inactive": "assets/cards-inactive/blue/digger.png",
+        "art_inactive": "assets/art-inactive/blue/digger.png"
+      }
+    ],
+    "red": [
+      {
+        "name": "Rifleman",
+        "id": "rifleman",
+        "type": "infantry",
+        "card": "assets/cards/red/rifleman.png",
+        "art": "assets/art/red/rifleman.png",
+        "card_inactive": "assets/cards-inactive/red/rifleman.png",
+        "art_inactive": "assets/art-inactive/red/rifleman.png"
+      },
+      {
+        "name": "Gunner",
+        "id": "gunner",
+        "type": "infantry",
+        "card": "assets/cards/red/gunner.png",
+        "art": "assets/art/red/gunner.png",
+        "card_inactive": "assets/cards-inactive/red/gunner.png",
+        "art_inactive": "assets/art-inactive/red/gunner.png"
+      },
+      {
+        "name": "Marksman",
+        "id": "marksman",
+        "type": "infantry",
+        "card": "assets/cards/red/marksman.png",
+        "art": "assets/art/red/marksman.png",
+        "card_inactive": "assets/cards-inactive/red/marksman.png",
+        "art_inactive": "assets/art-inactive/red/marksman.png"
+      },
+      {
+        "name": "Medic",
+        "id": "medic",
+        "type": "infantry",
+        "card": "assets/cards/red/medic.png",
+        "art": "assets/art/red/medic.png",
+        "card_inactive": "assets/cards-inactive/red/medic.png",
+        "art_inactive": "assets/art-inactive/red/medic.png"
+      },
+      {
+        "name": "RPG",
+        "id": "rpg",
+        "type": "infantry",
+        "card": "assets/cards/red/rpg.png",
+        "art": "assets/art/red/rpg.png",
+        "card_inactive": "assets/cards-inactive/red/rpg.png",
+        "art_inactive": "assets/art-inactive/red/rpg.png"
+      },
+      {
+        "name": "Drone Op",
+        "id": "drone-op",
+        "type": "infantry",
+        "card": "assets/cards/red/drone-op.png",
+        "art": "assets/art/red/drone-op.png",
+        "card_inactive": "assets/cards-inactive/red/drone-op.png",
+        "art_inactive": "assets/art-inactive/red/drone-op.png"
+      },
+      {
+        "name": "Mortar Team",
+        "id": "mortar-team",
+        "type": "infantry",
+        "card": "assets/cards/red/mortar-team.png",
+        "art": "assets/art/red/mortar-team.png",
+        "card_inactive": "assets/cards-inactive/red/mortar-team.png",
+        "art_inactive": "assets/art-inactive/red/mortar-team.png"
+      },
+      {
+        "name": "Engineer",
+        "id": "engineer",
+        "type": "infantry",
+        "card": "assets/cards/red/engineer.png",
+        "art": "assets/art/red/engineer.png",
+        "card_inactive": "assets/cards-inactive/red/engineer.png",
+        "art_inactive": "assets/art-inactive/red/engineer.png"
+      },
+      {
+        "name": "ATGM Team",
+        "id": "atgm-team",
+        "type": "infantry",
+        "card": "assets/cards/red/atgm-team.png",
+        "art": "assets/art/red/atgm-team.png",
+        "card_inactive": "assets/cards-inactive/red/atgm-team.png",
+        "art_inactive": "assets/art-inactive/red/atgm-team.png"
+      },
+      {
+        "name": "Recon Squad",
+        "id": "recon-squad",
+        "type": "infantry",
+        "card": "assets/cards/red/recon-squad.png",
+        "art": "assets/art/red/recon-squad.png",
+        "card_inactive": "assets/cards-inactive/red/recon-squad.png",
+        "art_inactive": "assets/art-inactive/red/recon-squad.png"
+      },
+      {
+        "name": "T-90",
+        "id": "t-90",
+        "type": "vehicle",
+        "card": "assets/cards/red/t-90.png",
+        "art": "assets/art/red/t-90.png"
+      },
+      {
+        "name": "BMP",
+        "id": "bmp",
+        "type": "vehicle",
+        "card": "assets/cards/red/bmp.png",
+        "art": "assets/art/red/bmp.png"
+      },
+      {
+        "name": "Utility Vehicle",
+        "id": "utility-vehicle",
+        "type": "vehicle",
+        "card": "assets/cards/red/utility-vehicle.png",
+        "art": "assets/art/red/utility-vehicle.png",
+        "card_inactive": "assets/cards-inactive/red/utility-vehicle.png",
+        "art_inactive": "assets/art-inactive/red/utility-vehicle.png"
+      },
+      {
+        "name": "BTR-80",
+        "id": "btr-80",
+        "type": "vehicle",
+        "card": "assets/cards/red/btr-80.png",
+        "art": "assets/art/red/btr-80.png",
+        "card_inactive": "assets/cards-inactive/red/btr-80.png",
+        "art_inactive": "assets/art-inactive/red/btr-80.png"
+      },
+      {
+        "name": "Grad",
+        "id": "grad",
+        "type": "vehicle",
+        "card": "assets/cards/red/grad.png",
+        "art": "assets/art/red/grad.png",
+        "card_inactive": "assets/cards-inactive/red/grad.png",
+        "art_inactive": "assets/art-inactive/red/grad.png"
+      },
+      {
+        "name": "Hind Gunship",
+        "id": "hind-gunship",
+        "type": "vehicle",
+        "card": "assets/cards/red/hind-gunship.png",
+        "art": "assets/art/red/hind-gunship.png",
+        "card_inactive": "assets/cards-inactive/red/hind-gunship.png",
+        "art_inactive": "assets/art-inactive/red/hind-gunship.png"
+      },
+      {
+        "name": "Kub",
+        "id": "kub",
+        "type": "vehicle",
+        "card": "assets/cards/red/kub.png",
+        "art": "assets/art/red/kub.png",
+        "card_inactive": "assets/cards-inactive/red/kub.png",
+        "art_inactive": "assets/art-inactive/red/kub.png"
+      },
+      {
+        "name": "TOS-1A",
+        "id": "tos-1a",
+        "type": "vehicle",
+        "card": "assets/cards/red/tos-1a.png",
+        "art": "assets/art/red/tos-1a.png",
+        "card_inactive": "assets/cards-inactive/red/tos-1a.png",
+        "art_inactive": "assets/art-inactive/red/tos-1a.png"
+      },
+      {
+        "name": "MRAP",
+        "id": "mrap",
+        "type": "vehicle",
+        "card": "assets/cards/red/mrap.png",
+        "art": "assets/art/red/mrap.png",
+        "card_inactive": "assets/cards-inactive/red/mrap.png",
+        "art_inactive": "assets/art-inactive/red/mrap.png"
+      },
+      {
+        "name": "Digger",
+        "id": "digger",
+        "type": "vehicle",
+        "card": "assets/cards/red/digger.png",
+        "art": "assets/art/red/digger.png",
+        "card_inactive": "assets/cards-inactive/red/digger.png",
+        "art_inactive": "assets/art-inactive/red/digger.png"
+      },
+      {
+        "name": "Ka-52",
+        "id": "ka-52",
+        "type": "vehicle",
+        "card": "assets/cards/red/ka-52.png",
+        "art": "assets/art/red/ka-52.png",
+        "card_inactive": "assets/cards-inactive/red/ka-52.png",
+        "art_inactive": "assets/art-inactive/red/ka-52.png"
+      }
+    ],
+    "rebels": [
+      {
+        "name": "Rifleman",
+        "id": "rifleman",
+        "type": "infantry",
+        "card": "assets/cards/rebels/rifleman.png",
+        "art": "assets/art/rebels/rifleman.png",
+        "card_inactive": "assets/cards-inactive/rebels/rifleman.png",
+        "art_inactive": "assets/art-inactive/rebels/rifleman.png"
+      },
+      {
+        "name": "Gunner",
+        "id": "gunner",
+        "type": "infantry",
+        "card": "assets/cards/rebels/gunner.png",
+        "art": "assets/art/rebels/gunner.png",
+        "card_inactive": "assets/cards-inactive/rebels/gunner.png",
+        "art_inactive": "assets/art-inactive/rebels/gunner.png"
+      },
+      {
+        "name": "Marksman",
+        "id": "marksman",
+        "type": "infantry",
+        "card": "assets/cards/rebels/marksman.png",
+        "art": "assets/art/rebels/marksman.png",
+        "card_inactive": "assets/cards-inactive/rebels/marksman.png",
+        "art_inactive": "assets/art-inactive/rebels/marksman.png"
+      },
+      {
+        "name": "Medic",
+        "id": "medic",
+        "type": "infantry",
+        "card": "assets/cards/rebels/medic.png",
+        "art": "assets/art/rebels/medic.png",
+        "card_inactive": "assets/cards-inactive/rebels/medic.png",
+        "art_inactive": "assets/art-inactive/rebels/medic.png"
+      },
+      {
+        "name": "RPG",
+        "id": "rpg",
+        "type": "infantry",
+        "card": "assets/cards/rebels/rpg.png",
+        "art": "assets/art/rebels/rpg.png",
+        "card_inactive": "assets/cards-inactive/rebels/rpg.png",
+        "art_inactive": "assets/art-inactive/rebels/rpg.png"
+      },
+      {
+        "name": "Drone Op",
+        "id": "drone-op",
+        "type": "infantry",
+        "card": "assets/cards/rebels/drone-op.png",
+        "art": "assets/art/rebels/drone-op.png",
+        "card_inactive": "assets/cards-inactive/rebels/drone-op.png",
+        "art_inactive": "assets/art-inactive/rebels/drone-op.png"
+      },
+      {
+        "name": "Mortar Team",
+        "id": "mortar-team",
+        "type": "infantry",
+        "card": "assets/cards/rebels/mortar-team.png",
+        "art": "assets/art/rebels/mortar-team.png",
+        "card_inactive": "assets/cards-inactive/rebels/mortar-team.png",
+        "art_inactive": "assets/art-inactive/rebels/mortar-team.png"
+      },
+      {
+        "name": "Engineer",
+        "id": "engineer",
+        "type": "infantry",
+        "card": "assets/cards/rebels/engineer.png",
+        "art": "assets/art/rebels/engineer.png",
+        "card_inactive": "assets/cards-inactive/rebels/engineer.png",
+        "art_inactive": "assets/art-inactive/rebels/engineer.png"
+      },
+      {
+        "name": "MANPADS",
+        "id": "manpads",
+        "type": "infantry",
+        "card": "assets/cards/rebels/manpads.png",
+        "art": "assets/art/rebels/manpads.png",
+        "card_inactive": "assets/cards-inactive/rebels/manpads.png",
+        "art_inactive": "assets/art-inactive/rebels/manpads.png"
+      },
+      {
+        "name": "ATGM Team",
+        "id": "atgm-team",
+        "type": "infantry",
+        "card": "assets/cards/rebels/atgm-team.png",
+        "art": "assets/art/rebels/atgm-team.png",
+        "card_inactive": "assets/cards-inactive/rebels/atgm-team.png",
+        "art_inactive": "assets/art-inactive/rebels/atgm-team.png"
+      },
+      {
+        "name": "Recon Squad",
+        "id": "recon-squad",
+        "type": "infantry",
+        "card": "assets/cards/rebels/recon-squad.png",
+        "art": "assets/art/rebels/recon-squad.png",
+        "card_inactive": "assets/cards-inactive/rebels/recon-squad.png",
+        "art_inactive": "assets/art-inactive/rebels/recon-squad.png"
+      },
+      {
+        "name": "Technical",
+        "id": "technical",
+        "type": "vehicle",
+        "card": "assets/cards/rebels/technical.png",
+        "art": "assets/art/rebels/technical.png",
+        "card_inactive": "assets/cards-inactive/rebels/technical.png",
+        "art_inactive": "assets/art-inactive/rebels/technical.png"
+      },
+      {
+        "name": "T-72",
+        "id": "t-72",
+        "type": "vehicle",
+        "card": "assets/cards/rebels/t-72.png",
+        "art": "assets/art/rebels/t-72.png",
+        "card_inactive": "assets/cards-inactive/rebels/t-72.png",
+        "art_inactive": "assets/art-inactive/rebels/t-72.png"
+      },
+      {
+        "name": "4x4",
+        "id": "4x4",
+        "type": "vehicle",
+        "card": "assets/cards/rebels/4x4.png",
+        "art": "assets/art/rebels/4x4.png",
+        "card_inactive": "assets/cards-inactive/rebels/4x4.png",
+        "art_inactive": "assets/art-inactive/rebels/4x4.png"
+      },
+      {
+        "name": "Digger",
+        "id": "digger",
+        "type": "vehicle",
+        "card": "assets/cards/rebels/digger.png",
+        "art": "assets/art/rebels/digger.png",
+        "card_inactive": "assets/cards-inactive/rebels/digger.png",
+        "art_inactive": "assets/art-inactive/rebels/digger.png"
+      },
+      {
+        "name": "Land Drone",
+        "id": "land-drone",
+        "type": "vehicle",
+        "card": "assets/cards/rebels/land-drone.png",
+        "art": "assets/art/rebels/land-drone.png",
+        "card_inactive": "assets/cards-inactive/rebels/land-drone.png",
+        "art_inactive": "assets/art-inactive/rebels/land-drone.png"
+      },
+      {
+        "name": "Katyusha",
+        "id": "katyusha",
+        "type": "vehicle",
+        "card": "assets/cards/rebels/katyusha.png",
+        "art": "assets/art/rebels/katyusha.png",
+        "card_inactive": "assets/cards-inactive/rebels/katyusha.png",
+        "art_inactive": "assets/art-inactive/rebels/katyusha.png"
+      }
+    ]
+  },
+  "squads": [
+    {
+      "name": "Utility Vehicle",
+      "id": "utility-vehicle",
+      "category": "vehicle",
+      "supply_cost": 227,
+      "men": 2,
+      "card": "assets/deploy/utility-vehicle.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "M119 Howitzer",
+      "id": "m119-howitzer",
+      "category": "vehicle",
+      "supply_cost": 650,
+      "men": 3,
+      "card": "assets/deploy/m119-howitzer.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "Supply Lorry",
+      "id": "supply-lorry",
+      "category": "support",
+      "supply_cost": 135,
+      "men": null,
+      "card": "assets/deploy/supply-lorry.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "AH-64 Gunship",
+      "id": "ah-64-gunship",
+      "category": "vehicle",
+      "supply_cost": 1552,
+      "men": 3,
+      "card": "assets/deploy/ah-64-gunship.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "Ammo Truck",
+      "id": "ammo-truck",
+      "category": "support",
+      "supply_cost": 308,
+      "men": null,
+      "card": "assets/deploy/ammo-truck.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "2A7V",
+      "id": "2a7v",
+      "category": "vehicle",
+      "supply_cost": 1220,
+      "men": 4,
+      "card": "assets/deploy/2a7v.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "M2A3",
+      "id": "m2a3",
+      "category": "vehicle",
+      "supply_cost": 842,
+      "men": 3,
+      "card": "assets/deploy/m2a3.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "Air Strike",
+      "id": "air-strike",
+      "category": "support",
+      "supply_cost": 2000,
+      "men": null,
+      "card": "assets/deploy/air-strike.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "Flakpanzer",
+      "id": "flakpanzer",
+      "category": "vehicle",
+      "supply_cost": 400,
+      "men": 3,
+      "card": "assets/deploy/flakpanzer.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "UH-60",
+      "id": "uh-60",
+      "category": "vehicle",
+      "supply_cost": 1287,
+      "men": 4,
+      "card": "assets/deploy/uh-60.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "MRAP",
+      "id": "mrap",
+      "category": "vehicle",
+      "supply_cost": 440,
+      "men": 2,
+      "card": "assets/deploy/mrap.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "M1130",
+      "id": "m1130",
+      "category": "vehicle",
+      "supply_cost": 430,
+      "men": 3,
+      "card": "assets/deploy/m1130.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "Digger",
+      "id": "digger",
+      "category": "vehicle",
+      "supply_cost": 320,
+      "men": 1,
+      "card": "assets/deploy/digger.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "A-10 Strike",
+      "id": "a-10-strike",
+      "category": "support",
+      "supply_cost": 900,
+      "men": null,
+      "card": "assets/deploy/a-10-strike.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "Guided Bomb",
+      "id": "guided-bomb",
+      "category": "support",
+      "supply_cost": 1500,
+      "men": null,
+      "card": "assets/deploy/guided-bomb.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "Mine Drop",
+      "id": "mine-drop",
+      "category": "support",
+      "supply_cost": 2000,
+      "men": null,
+      "card": "assets/deploy/mine-drop.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "Napalm",
+      "id": "napalm",
+      "category": "support",
+      "supply_cost": 2000,
+      "men": null,
+      "card": "assets/deploy/napalm.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "Medevac",
+      "id": "medevac",
+      "category": "infantry",
+      "supply_cost": 42,
+      "men": 1,
+      "card": "assets/deploy/medevac.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "Rifle Squad",
+      "id": "rifle-squad",
+      "category": "infantry",
+      "supply_cost": 275,
+      "men": 9,
+      "card": "assets/deploy/rifle-squad.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "MG Team",
+      "id": "mg-team",
+      "category": "infantry",
+      "supply_cost": 190,
+      "men": 5,
+      "card": "assets/deploy/mg-team.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "AT Team",
+      "id": "at-team",
+      "category": "infantry",
+      "supply_cost": 145,
+      "men": 3,
+      "card": "assets/deploy/at-team.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "Recon Team",
+      "id": "recon-team",
+      "category": "infantry",
+      "supply_cost": 420,
+      "men": 4,
+      "card": "assets/deploy/recon-team.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "Engineers",
+      "id": "engineers",
+      "category": "infantry",
+      "supply_cost": 440,
+      "men": 6,
+      "card": "assets/deploy/engineers.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "MANPADS Team",
+      "id": "manpads-team",
+      "category": "infantry",
+      "supply_cost": 400,
+      "men": 2,
+      "card": "assets/deploy/manpads-team.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "Mortar Section",
+      "id": "mortar-section",
+      "category": "infantry",
+      "supply_cost": 440,
+      "men": 4,
+      "card": "assets/deploy/mortar-section.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "Sniper Pair",
+      "id": "sniper-pair",
+      "category": "infantry",
+      "supply_cost": 600,
+      "men": 2,
+      "card": "assets/deploy/sniper-pair.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "ATGM Team",
+      "id": "atgm-team",
+      "category": "infantry",
+      "supply_cost": 700,
+      "men": 3,
+      "card": "assets/deploy/atgm-team.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "Support Squad",
+      "id": "support-squad",
+      "category": "infantry",
+      "supply_cost": 60,
+      "men": 3,
+      "card": "assets/deploy/support-squad.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "name": "Special Forces",
+      "id": "special-forces",
+      "category": "infantry",
+      "supply_cost": 750,
+      "men": 5,
+      "card": "assets/deploy/special-forces.png",
+      "factions": [
+        "blue",
+        "red"
+      ]
+    }
+  ]
+}
