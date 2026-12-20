@@ -8,7 +8,8 @@ import type { Locale } from '@/i18n';
  * Icons are placeholders until we have the real button art.
  */
 
-type Text = { name: string; what: string; needs: string; fallback: string };
+/** `short`: the name without "Assault", for the left list. */
+type Text = { name: string; short?: string; what: string; needs: string; fallback: string };
 
 export interface Drill {
   id: string;
@@ -37,8 +38,8 @@ export const DRILLS: Drill[] = [
     icon: 'M12 20V5M6 11l6-6 6 6',
     route: 'M120 168 L120 52',
     text: {
-      en: { name: 'Default Assault', what: 'A normal attack with no drill. New squads start on this one.', needs: NONE, fallback: NONE },
-      es: { name: 'Asalto por defecto', what: 'Ataque normal, sin ejercicio. Los escuadrones nuevos empiezan con este.', needs: NONE, fallback: NONE },
+      en: { name: 'Default Assault', short: 'Default', what: 'A normal attack with no drill. New squads start on this one.', needs: NONE, fallback: NONE },
+      es: { name: 'Asalto por defecto', short: 'Por defecto', what: 'Ataque normal, sin ejercicio. Los escuadrones nuevos empiezan con este.', needs: NONE, fallback: NONE },
     },
   },
   {
@@ -46,8 +47,8 @@ export const DRILLS: Drill[] = [
     icon: 'M9 20V7M5 11l4-4 4 4M13 20c4 0 6-3 6-6.5S16.5 9 14 9',
     route: 'M120 168 C 200 150, 200 80, 146 36',
     text: {
-      en: { name: 'Squad Assault', what: 'Goes around the enemy by the better flank. The card says “round the left” or “round the right”.', needs: '3 or more men', fallback: 'No drill runs' },
-      es: { name: 'Asalto de escuadrón', what: 'Rodea al enemigo por el mejor flanco. La tarjeta indica si va por la izquierda o por la derecha.', needs: '3 o más hombres', fallback: 'No se ejecuta ningún ejercicio' },
+      en: { name: 'Squad Assault', short: 'Squad', what: 'Goes around the enemy by the better flank. The card says “round the left” or “round the right”.', needs: '3 or more men', fallback: 'No drill runs' },
+      es: { name: 'Asalto de escuadrón', short: 'Escuadrón', what: 'Rodea al enemigo por el mejor flanco. La tarjeta indica si va por la izquierda o por la derecha.', needs: '3 o más hombres', fallback: 'No se ejecuta ningún ejercicio' },
     },
   },
   {
@@ -64,8 +65,8 @@ export const DRILLS: Drill[] = [
     icon: 'M6 20V6M3 9l3-3 3 3M12 20V6M9 9l3-3 3 3M18 20V6M15 9l3-3 3 3',
     route: 'M100 168 L110 50 M120 168 L120 50 M140 168 L130 50',
     text: {
-      en: { name: 'Frontal Assault', what: 'The whole squad goes straight at the target.', needs: '3 or more men', fallback: 'No drill runs' },
-      es: { name: 'Asalto frontal', what: 'Todo el escuadrón va recto contra el objetivo.', needs: '3 o más hombres', fallback: 'No se ejecuta ningún ejercicio' },
+      en: { name: 'Frontal Assault', short: 'Frontal', what: 'The whole squad goes straight at the target.', needs: '3 or more men', fallback: 'No drill runs' },
+      es: { name: 'Asalto frontal', short: 'Frontal', what: 'Todo el escuadrón va recto contra el objetivo.', needs: '3 o más hombres', fallback: 'No se ejecuta ningún ejercicio' },
     },
   },
   {
@@ -73,8 +74,8 @@ export const DRILLS: Drill[] = [
     icon: 'M12 20V7M8 11l4-4 4 4M5 4c1.5 1.5-1.5 3 0 4.5S3.5 11.5 5 13M19 4c1.5 1.5-1.5 3 0 4.5S17.5 11.5 19 13',
     route: 'M120 168 L120 52 M70 120 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0',
     text: {
-      en: { name: 'Smoke Assault', what: 'Throws smoke, then goes in behind the screen.', needs: 'Smoke grenades', fallback: 'Frontal' },
-      es: { name: 'Asalto con humo', what: 'Lanza humo y entra detrás de la cortina.', needs: 'Granadas de humo', fallback: 'Frontal' },
+      en: { name: 'Smoke Assault', short: 'Smoke', what: 'Throws smoke, then goes in behind the screen.', needs: 'Smoke grenades', fallback: 'Frontal' },
+      es: { name: 'Asalto con humo', short: 'Humo', what: 'Lanza humo y entra detrás de la cortina.', needs: 'Granadas de humo', fallback: 'Frontal' },
     },
   },
   {
@@ -82,8 +83,8 @@ export const DRILLS: Drill[] = [
     icon: 'M2 9h4v7h12V9h4M12 14V3M9 6l3-3 3 3',
     route: 'M120 168 C 190 150, 190 80, 146 40',
     text: {
-      en: { name: 'Trench Assault', what: 'Gets into an enemy trench line and fights along it.', needs: 'An enemy trench and 4 or more men', fallback: 'No trench: goes around a flank. Under 4 men: frontal' },
-      es: { name: 'Asalto a trinchera', what: 'Entra en una trinchera enemiga y combate a lo largo de ella.', needs: 'Una trinchera enemiga y 4 o más hombres', fallback: 'Sin trinchera, flanquea. Con menos de 4, frontal' },
+      en: { name: 'Trench Assault', short: 'Trench', what: 'Gets into an enemy trench line and fights along it.', needs: 'An enemy trench and 4 or more men', fallback: 'No trench: goes around a flank. Under 4 men: frontal' },
+      es: { name: 'Asalto a trinchera', short: 'Trinchera', what: 'Entra en una trinchera enemiga y combate a lo largo de ella.', needs: 'Una trinchera enemiga y 4 o más hombres', fallback: 'Sin trinchera, flanquea. Con menos de 4, frontal' },
     },
   },
   {
@@ -91,8 +92,8 @@ export const DRILLS: Drill[] = [
     icon: 'M4 11l8-7 8 7v9H4zM12 18v-7M9.5 13.5L12 11l2.5 2.5',
     route: 'M120 168 C 190 150, 190 80, 146 40',
     text: {
-      en: { name: 'House Assault', what: 'Goes to the door and clears an enemy-held house.', needs: 'Enemy in a house and 4 or more men', fallback: 'No house: goes around a flank. Under 4 men: frontal' },
-      es: { name: 'Asalto a casa', what: 'Va hasta la puerta y limpia una casa ocupada por el enemigo.', needs: 'Enemigo en una casa y 4 o más hombres', fallback: 'Sin casa, flanquea. Con menos de 4, frontal' },
+      en: { name: 'House Assault', short: 'House', what: 'Goes to the door and clears an enemy-held house.', needs: 'Enemy in a house and 4 or more men', fallback: 'No house: goes around a flank. Under 4 men: frontal' },
+      es: { name: 'Asalto a casa', short: 'Casa', what: 'Va hasta la puerta y limpia una casa ocupada por el enemigo.', needs: 'Enemigo en una casa y 4 o más hombres', fallback: 'Sin casa, flanquea. Con menos de 4, frontal' },
     },
   },
   {
@@ -100,8 +101,8 @@ export const DRILLS: Drill[] = [
     icon: 'M4 18a8 8 0 0116 0zM4 18h16M12 10V3M9.5 5.5L12 3l2.5 2.5',
     route: 'M120 168 C 190 150, 190 80, 146 40',
     text: {
-      en: { name: 'Bunker Assault', what: 'Works around to a dug-in gun, such as a machine-gun nest or bunker.', needs: 'A dug-in gun and 4 or more men', fallback: 'No gun: goes around a flank. Under 4 men: frontal' },
-      es: { name: 'Asalto a búnker', what: 'Rodea hasta un arma atrincherada, como un nido de ametralladora o un búnker.', needs: 'Un arma atrincherada y 4 o más hombres', fallback: 'Sin arma, flanquea. Con menos de 4, frontal' },
+      en: { name: 'Bunker Assault', short: 'Bunker', what: 'Works around to a dug-in gun, such as a machine-gun nest or bunker.', needs: 'A dug-in gun and 4 or more men', fallback: 'No gun: goes around a flank. Under 4 men: frontal' },
+      es: { name: 'Asalto a búnker', short: 'Búnker', what: 'Rodea hasta un arma atrincherada, como un nido de ametralladora o un búnker.', needs: 'Un arma atrincherada y 4 o más hombres', fallback: 'Sin arma, flanquea. Con menos de 4, frontal' },
     },
   },
   {

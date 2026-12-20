@@ -30,7 +30,7 @@ const rules = ASSAULT_RULES[locale];
   heading={t('assault.title')}
   siblings={{
     title: t('assault.drills'),
-    items: drills.map((d) => ({ label: d.name, href: `#${d.anchor}`, current: d.id === INITIAL })),
+    items: drills.map((d) => ({ label: d.short ?? d.name, href: `#${d.anchor}`, current: d.id === INITIAL })),
   }}
   toc={[
     { id: 'drill', label: nameOf(INITIAL) },
