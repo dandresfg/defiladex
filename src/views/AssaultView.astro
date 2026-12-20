@@ -1,12 +1,10 @@
 ---
 import DetailLayout from '@/layouts/DetailLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
-import Tag from '@/components/Tag.astro';
 import AssaultBar from '@/components/AssaultBar';
 import { getLocale, localizePath, useTranslations } from '@/i18n';
 import { ASSAULT_RULES, AUTO_CHECKS, DRILLS, drillAnchor } from '@/data/assault';
 
-const SOURCE_URL = 'https://allthings.how/defilade-assault-drills';
 const INITIAL = 'auto';
 
 const locale = getLocale(Astro.currentLocale);
@@ -27,11 +25,6 @@ const rules = ASSAULT_RULES[locale];
   breadcrumbs={[{ label: t('home.title'), href: localizePath('/', locale) }, { label: t('assault.title') }]}
   kicker={t('assault.kicker')}
   heading={t('assault.title')}
-  role={t('assault.lede')}
-  stats={[
-    { label: t('assault.statDrills'), value: DRILLS.length },
-    { label: t('assault.statChecks'), value: AUTO_CHECKS.length },
-  ]}
   siblings={{
     title: t('assault.drills'),
     items: drills.map((d) => ({ label: d.name, href: `#${d.anchor}`, current: d.id === INITIAL })),
@@ -42,17 +35,6 @@ const rules = ASSAULT_RULES[locale];
     { id: 'rules', label: t('assault.rulesTitle') },
   ]}
 >
-  <div slot="header" class="flex flex-col gap-2">
-    <div class="flex flex-wrap items-center gap-2">
-      <Tag tone="warn">{t('assault.sourceTitle')}</Tag>
-      <Tag>{t('assault.orderTag')}</Tag>
-    </div>
-    <p class="max-w-2xl text-sm text-muted-foreground">
-      {t('assault.source')}{' '}
-      <a href={SOURCE_URL} rel="noopener" target="_blank" class="underline">{t('assault.sourceLink')}</a>
-    </p>
-  </div>
-
   <section aria-labelledby="bar">
     <SectionHeading id="bar" index={1}>{t('assault.barTitle')}</SectionHeading>
     <p class="mb-4 text-muted-foreground">{t('assault.barHint')}</p>

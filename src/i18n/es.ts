@@ -63,10 +63,6 @@ export default {
 
   'assault.title': 'Tipos de asalto',
   'assault.kicker': 'MC-05 // Ejercicios de asalto',
-  'assault.lede': 'La fila ASSAULT define cómo entra el escuadrón cuando ataca. Puedes fijar un ejercicio o dejar que el líder elija con AUTO.',
-  'assault.sourceTitle': 'Fuente no oficial',
-  'assault.source': 'Los detalles de cada ejercicio vienen de un artículo no oficial de allthings.how, no de los archivos del juego. El orden de los botones no está comprobado en el juego y los iconos son provisionales.',
-  'assault.sourceLink': 'Ver la fuente',
   'assault.barTitle': 'La barra de asalto',
   'assault.barHint': 'Elige un botón para ver qué hace el ejercicio, qué necesita y qué hace el escuadrón si no se cumple.',
   'assault.bar': 'ASALTO',
@@ -81,7 +77,4 @@ export default {
   'assault.autoNote': 'La pinza se puede elegir a mano con 6 hombres, pero AUTO solo la elige con 10 o más.',
   'assault.rulesTitle': 'Reglas generales',
   'assault.drills': 'Ejercicios de asalto',
-  'assault.orderTag': 'Orden sin confirmar',
-  'assault.statDrills': 'Ejercicios',
-  'assault.statChecks': 'Comprobaciones de AUTO',
 } satisfies Record<keyof typeof en, string>;
