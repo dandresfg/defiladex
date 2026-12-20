@@ -1,12 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import DetailLayout from '@/layouts/DetailLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import CardGrid from '@/components/CardGrid.astro';
 import UnitCard from '@/components/UnitCard.astro';
+import MatchupBoard from '@/components/MatchupBoard.astro';
 import Callout from '@/components/Callout.astro';
-import Panel from '@/components/Panel.astro';
 import Tag from '@/components/Tag.astro';
 import { getLocale, localizePath, useTranslations, type UIKey } from '@/i18n';
 import { squadPath } from '@/lib/routes';
@@ -17,7 +16,7 @@ interface Props {
   squad: CollectionEntry<'squads'>;
 }
 const { squad } = Astro.props;
-const { name, supply_cost, men, card, factions, composition } = squad.data;
+const { name, supply_cost, men, factions, composition } = squad.data;
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 
@@ -37,7 +36,6 @@ const needsResearch = members.some((m) => m.requires === 'research');
 
 const matchups = matchupsFor(squad.id, locale);
 const byId = new Map(siblings.map((s) => [s.id, s]));
-const scoreLabel = (score: number) => t(`squad.score.${score}` as UIKey);
 
 const stats = [
   { label: t('stat.supply'), value: supply_cost.toLocaleString(locale), icon: 'supply' as const },
@@ -64,7 +62,6 @@ const stats = [
     })),
   }}
   toc={[
-    { id: 'overview', label: t('squad.overview') },
     { id: 'composition', label: t('squad.composition') },
     ...(matchups ? [{ id: 'matchups', label: t('squad.matchups') }] : []),
   ]}
@@ -74,15 +71,8 @@ const stats = [
     {factions.map((f) => <Tag tone={f}>{t(`faction.${f}`)}</Tag>)}
   </div>
 
-  <section aria-labelledby="overview">
-    <SectionHeading id="overview" index={1}>{t('squad.overview')}</SectionHeading>
-    <Panel as="figure" class="m-0 inline-flex p-3">
-      <Image src={card} alt={`${t('squad.cardAlt')} ${name}`} width={card.width} height={card.height} class="native" />
-    </Panel>
-  </section>
-
   <section aria-labelledby="composition">
-    <SectionHeading id="composition" index={2}>{t('squad.composition')}</SectionHeading>
+    <SectionHeading id="composition" index={1}>{t('squad.composition')}</SectionHeading>
     {members.length > 0 ? (
       <>
         <CardGrid>
@@ -117,37 +107,8 @@ const stats = [
 
   {matchups && (
     <section aria-labelledby="matchups">
-      <SectionHeading id="matchups" index={3}>{t('squad.matchups')}</SectionHeading>
-      <div class="grid items-start gap-4 md:grid-cols-2">
-        {[
-          { title: t('squad.sendAgainst'), rows: matchups.good, good: true },
-          { title: t('squad.dontSend'), rows: matchups.bad, good: false },
-        ].map((col) => (
-          <Panel class={`p-4 border-l-2 ${col.good ? 'border-l-brass' : 'border-l-warn'}`}>
-            <h3 class:list={['label mb-3', col.good ? 'text-brass' : 'text-warn']}>{col.title}</h3>
-            {col.rows.length === 0 ? (
-              <p class="text-sm text-muted-foreground">{t('squad.none')}</p>
-            ) : (
-              <ul class="m-0 list-none space-y-3 p-0">
-                {col.rows.map((r) => {
-                  const other = byId.get(r.id);
-                  return (
-                    <li>
-                      <div class="flex flex-wrap items-center gap-2">
-                        <a href={squadPath(r.id, locale)} class="font-display font-semibold uppercase tracking-wide hover:text-brass">
-                          {other?.data.name ?? r.id}
-                        </a>
-                        <Tag tone={col.good ? 'brass' : 'warn'}>{scoreLabel(r.score)}</Tag>
-                      </div>
-                      <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{r.reason}</p>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </Panel>
-        ))}
-      </div>
+      <SectionHeading id="matchups" index={2}>{t('squad.matchups')}</SectionHeading>
+      <MatchupBoard rows={matchups} squads={byId} />
       <Callout>{t('squad.matchupsNote').replace('{patch}', MATCHUP_PATCH)}</Callout>
     </section>
   )}

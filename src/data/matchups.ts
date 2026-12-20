@@ -245,17 +245,13 @@ export interface MatchupRow {
   reason: string;
 }
 
-/** Every other squad with a matchup against `id`, split into good and bad picks, strongest first. */
-export function matchupsFor(id: string, locale: Locale): { good: MatchupRow[]; bad: MatchupRow[] } | null {
+/** Every other squad's matchup against `id`, from `id`'s side. Null when it has none (Medevac). */
+export function matchupsFor(id: string, locale: Locale): MatchupRow[] | null {
   const rows: MatchupRow[] = [];
   for (const [key, [score, reason]] of Object.entries(P)) {
     const [a, b] = key.split('|');
     if (a === id) rows.push({ id: b, score, reason: reason[locale] });
     else if (b === id) rows.push({ id: a, score: -score, reason: reason[locale] });
   }
-  if (rows.length === 0) return null;
-  return {
-    good: rows.filter((r) => r.score > 0).sort((x, y) => y.score - x.score),
-    bad: rows.filter((r) => r.score < 0).sort((x, y) => x.score - y.score),
-  };
+  return rows.length ? rows : null;
 }
